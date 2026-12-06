@@ -1,0 +1,4508 @@
+{
+  "schema_version": "deseg_paper_aligned_v3",
+  "manuscript": "Decoupling Interior Semantic Confusion from Boundary Perturbation for Noisy-Label Multi-Organ Segmentation",
+  "venue": "Pattern Recognition",
+  "authors": [
+    "Wen Wu",
+    "Xian-Tao Wu",
+    "Yunfei Li",
+    "Yanzhong Sun",
+    "Mingchao Zhang",
+    "Kai Zhou",
+    "Yuchang Mo"
+  ],
+  "protocol": {
+    "training_seeds": [
+      0,
+      1,
+      2,
+      42
+    ],
+    "epochs": 45,
+    "warmup_epochs": 10,
+    "ramp_epochs": 10,
+    "ema_decay": 0.992,
+    "canonical_defaults": {
+      "sigma_b": 0.22,
+      "d0": 15,
+      "eps_c": 0.05,
+      "lambda_pos": 0.55,
+      "beta": 0.35,
+      "tau_cal": 0.15,
+      "m_mu": 0.95,
+      "m_T": 0.95,
+      "m_r": 0.99,
+      "tau_ot": 0.25,
+      "eta": 0.95,
+      "gamma_s": 0.45,
+      "lambda_proto": 0.12,
+      "tau_p": 0.15,
+      "lambda_geo": 0.4,
+      "kappa": 6.0,
+      "lambda_cons": 0.5,
+      "lambda_edge": 0.0
+    }
+  },
+  "synapse_n": {
+    "clean_refs": [
+      {
+        "method": "Clean-label reference (CE+Dice)",
+        "dsc": 78.21,
+        "std": 0.19,
+        "hd95": 13.42,
+        "small": 67.52,
+        "worst": 56.45,
+        "ece": 13.18,
+        "organs": {
+          "aor": 84.92,
+          "gal": 56.45,
+          "kid_l": 84.24,
+          "kid_r": 81.48,
+          "liv": 93.86,
+          "pan": 61.18,
+          "spl": 85.42,
+          "sto": 78.13
+        }
+      },
+      {
+        "method": "Clean-label reference (DeSeG)",
+        "dsc": 79.63,
+        "std": 0.16,
+        "hd95": 10.48,
+        "small": 69.77,
+        "worst": 59.82,
+        "ece": 12.64,
+        "organs": {
+          "aor": 85.64,
+          "gal": 59.82,
+          "kid_l": 85.12,
+          "kid_r": 82.56,
+          "liv": 94.34,
+          "pan": 63.84,
+          "spl": 86.28,
+          "sto": 79.44
+        }
+      }
+    ],
+    "low": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 77.54,
+        "std": 0.28,
+        "hd95": 13.64,
+        "small": 67.04,
+        "worst": 56.92,
+        "ece": 12.42,
+        "organs": {
+          "aor": 83.35,
+          "gal": 56.92,
+          "kid_l": 83.94,
+          "kid_r": 80.12,
+          "liv": 93.74,
+          "pan": 60.85,
+          "spl": 85.36,
+          "sto": 76.04
+        }
+      },
+      {
+        "method": "Forward-T",
+        "dsc": 76.37,
+        "std": 0.34,
+        "hd95": 14.82,
+        "small": 65.25,
+        "worst": 54.18,
+        "ece": 12.96,
+        "organs": {
+          "aor": 82.64,
+          "gal": 54.18,
+          "kid_l": 83.12,
+          "kid_r": 79.46,
+          "liv": 93.18,
+          "pan": 58.92,
+          "spl": 84.64,
+          "sto": 74.82
+        }
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 76.97,
+        "std": 0.31,
+        "hd95": 13.94,
+        "small": 66.13,
+        "worst": 55.46,
+        "ece": 12.18,
+        "organs": {
+          "aor": 83.18,
+          "gal": 55.46,
+          "kid_l": 83.54,
+          "kid_r": 79.88,
+          "liv": 93.42,
+          "pan": 59.76,
+          "spl": 84.96,
+          "sto": 75.56
+        }
+      },
+      {
+        "method": "Co-Teaching",
+        "dsc": 69.91,
+        "std": 0.62,
+        "hd95": 22.84,
+        "small": 55.43,
+        "worst": 41.25,
+        "ece": 21.45,
+        "organs": {
+          "aor": 76.42,
+          "gal": 41.25,
+          "kid_l": 79.18,
+          "kid_r": 76.84,
+          "liv": 90.82,
+          "pan": 48.62,
+          "spl": 80.45,
+          "sto": 65.7
+        }
+      },
+      {
+        "method": "JoCoR",
+        "dsc": 71.18,
+        "std": 0.54,
+        "hd95": 20.16,
+        "small": 57.63,
+        "worst": 43.8,
+        "ece": 19.82,
+        "organs": {
+          "aor": 78.15,
+          "gal": 43.8,
+          "kid_l": 80.42,
+          "kid_r": 77.95,
+          "liv": 91.24,
+          "pan": 50.94,
+          "spl": 81.18,
+          "sto": 65.76
+        }
+      },
+      {
+        "method": "RMD",
+        "dsc": 76.09,
+        "std": 0.36,
+        "hd95": 19.45,
+        "small": 64.47,
+        "worst": 52.84,
+        "ece": 9.78,
+        "organs": {
+          "aor": 82.64,
+          "gal": 52.84,
+          "kid_l": 82.18,
+          "kid_r": 79.45,
+          "liv": 93.12,
+          "pan": 57.92,
+          "spl": 84.72,
+          "sto": 75.85
+        }
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 76.32,
+        "std": 0.33,
+        "hd95": 12.95,
+        "small": 64.9,
+        "worst": 53.95,
+        "ece": 13.86,
+        "organs": {
+          "aor": 83.92,
+          "gal": 53.95,
+          "kid_l": 83.86,
+          "kid_r": 78.92,
+          "liv": 93.28,
+          "pan": 56.84,
+          "spl": 84.15,
+          "sto": 75.64
+        }
+      },
+      {
+        "method": "RUE",
+        "dsc": 77.42,
+        "std": 0.3,
+        "hd95": 12.48,
+        "small": 66.23,
+        "worst": 54.42,
+        "ece": 11.12,
+        "organs": {
+          "aor": 83.48,
+          "gal": 54.42,
+          "kid_l": 84.12,
+          "kid_r": 80.38,
+          "liv": 93.42,
+          "pan": 60.78,
+          "spl": 85.84,
+          "sto": 76.92
+        }
+      },
+      {
+        "method": "CLCS",
+        "dsc": 76.76,
+        "std": 0.34,
+        "hd95": 15.82,
+        "small": 65.35,
+        "worst": 55.18,
+        "ece": 12.15,
+        "organs": {
+          "aor": 83.75,
+          "gal": 55.18,
+          "kid_l": 83.64,
+          "kid_r": 79.82,
+          "liv": 93.58,
+          "pan": 57.12,
+          "spl": 85.12,
+          "sto": 75.87
+        }
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 74.61,
+        "std": 0.41,
+        "hd95": 16.74,
+        "small": 62.08,
+        "worst": 49.85,
+        "ece": 15.26,
+        "organs": {
+          "aor": 81.64,
+          "gal": 49.85,
+          "kid_l": 82.95,
+          "kid_r": 79.42,
+          "liv": 92.68,
+          "pan": 54.76,
+          "spl": 83.92,
+          "sto": 71.66
+        }
+      },
+      {
+        "method": "BSC",
+        "dsc": 74.47,
+        "std": 0.38,
+        "hd95": 18.62,
+        "small": 60.42,
+        "worst": 45.12,
+        "ece": 9.36,
+        "organs": {
+          "aor": 82.68,
+          "gal": 45.12,
+          "kid_l": 82.45,
+          "kid_r": 78.34,
+          "liv": 93.18,
+          "pan": 53.45,
+          "spl": 84.38,
+          "sto": 76.16
+        }
+      },
+      {
+        "method": "DeSeG",
+        "dsc": 77.89,
+        "std": 0.22,
+        "hd95": 11.18,
+        "small": 68.04,
+        "worst": 58.14,
+        "ece": 13.12,
+        "organs": {
+          "aor": 83.52,
+          "gal": 58.14,
+          "kid_l": 84.18,
+          "kid_r": 80.62,
+          "liv": 93.64,
+          "pan": 62.45,
+          "spl": 85.22,
+          "sto": 75.35
+        }
+      }
+    ],
+    "mid": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 73.84,
+        "std": 0.45,
+        "hd95": 34.82,
+        "small": 61.14,
+        "worst": 49.85,
+        "ece": 13.18,
+        "organs": {
+          "aor": 81.94,
+          "gal": 51.62,
+          "kid_l": 81.45,
+          "kid_r": 77.64,
+          "liv": 92.42,
+          "pan": 49.85,
+          "spl": 83.42,
+          "sto": 72.38
+        }
+      },
+      {
+        "method": "Forward-T",
+        "dsc": 71.31,
+        "std": 0.54,
+        "hd95": 33.46,
+        "small": 57.95,
+        "worst": 46.18,
+        "ece": 15.84,
+        "organs": {
+          "aor": 79.42,
+          "gal": 46.18,
+          "kid_l": 78.84,
+          "kid_r": 75.12,
+          "liv": 90.86,
+          "pan": 48.24,
+          "spl": 81.64,
+          "sto": 70.18
+        }
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 72.85,
+        "std": 0.49,
+        "hd95": 28.92,
+        "small": 60.07,
+        "worst": 48.72,
+        "ece": 14.32,
+        "organs": {
+          "aor": 80.64,
+          "gal": 48.72,
+          "kid_l": 80.12,
+          "kid_r": 76.48,
+          "liv": 91.54,
+          "pan": 50.86,
+          "spl": 82.48,
+          "sto": 71.96
+        }
+      },
+      {
+        "method": "Co-Teaching",
+        "dsc": 62.68,
+        "std": 0.78,
+        "hd95": 36.45,
+        "small": 47.26,
+        "worst": 30.42,
+        "ece": 28.64,
+        "organs": {
+          "aor": 72.18,
+          "gal": 30.42,
+          "kid_l": 71.85,
+          "kid_r": 68.42,
+          "liv": 86.24,
+          "pan": 39.18,
+          "spl": 76.84,
+          "sto": 56.31
+        }
+      },
+      {
+        "method": "JoCoR",
+        "dsc": 64.35,
+        "std": 0.71,
+        "hd95": 33.18,
+        "small": 49.86,
+        "worst": 33.65,
+        "ece": 25.92,
+        "organs": {
+          "aor": 74.12,
+          "gal": 33.65,
+          "kid_l": 73.48,
+          "kid_r": 70.15,
+          "liv": 87.36,
+          "pan": 41.82,
+          "spl": 77.95,
+          "sto": 56.27
+        }
+      },
+      {
+        "method": "RMD",
+        "dsc": 68.87,
+        "std": 0.56,
+        "hd95": 52.4,
+        "small": 55.67,
+        "worst": 37.84,
+        "ece": 10.14,
+        "organs": {
+          "aor": 80.92,
+          "gal": 37.84,
+          "kid_l": 77.62,
+          "kid_r": 74.15,
+          "liv": 89.64,
+          "pan": 48.26,
+          "spl": 75.18,
+          "sto": 67.35
+        }
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 74.96,
+        "std": 0.39,
+        "hd95": 14.86,
+        "small": 62.31,
+        "worst": 51.42,
+        "ece": 14.12,
+        "organs": {
+          "aor": 81.65,
+          "gal": 51.42,
+          "kid_l": 82.84,
+          "kid_r": 77.92,
+          "liv": 92.58,
+          "pan": 53.86,
+          "spl": 84.32,
+          "sto": 75.09
+        }
+      },
+      {
+        "method": "RUE",
+        "dsc": 73.52,
+        "std": 0.44,
+        "hd95": 24.35,
+        "small": 60.38,
+        "worst": 47.62,
+        "ece": 10.48,
+        "organs": {
+          "aor": 80.84,
+          "gal": 47.62,
+          "kid_l": 79.86,
+          "kid_r": 75.42,
+          "liv": 92.84,
+          "pan": 52.68,
+          "spl": 84.65,
+          "sto": 74.25
+        }
+      },
+      {
+        "method": "CLCS",
+        "dsc": 72.64,
+        "std": 0.48,
+        "hd95": 36.12,
+        "small": 60.62,
+        "worst": 49.15,
+        "ece": 13.05,
+        "organs": {
+          "aor": 81.24,
+          "gal": 49.15,
+          "kid_l": 79.45,
+          "kid_r": 74.82,
+          "liv": 91.18,
+          "pan": 51.46,
+          "spl": 82.64,
+          "sto": 71.18
+        }
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 70.67,
+        "std": 0.52,
+        "hd95": 23.84,
+        "small": 56.06,
+        "worst": 41.85,
+        "ece": 18.42,
+        "organs": {
+          "aor": 78.42,
+          "gal": 41.85,
+          "kid_l": 79.12,
+          "kid_r": 76.45,
+          "liv": 90.64,
+          "pan": 47.92,
+          "spl": 81.48,
+          "sto": 69.48
+        }
+      },
+      {
+        "method": "BSC",
+        "dsc": 68.16,
+        "std": 0.55,
+        "hd95": 48.72,
+        "small": 53.08,
+        "worst": 36.42,
+        "ece": 8.84,
+        "organs": {
+          "aor": 80.65,
+          "gal": 36.42,
+          "kid_l": 75.48,
+          "kid_r": 73.12,
+          "liv": 91.42,
+          "pan": 42.18,
+          "spl": 77.25,
+          "sto": 68.76
+        }
+      },
+      {
+        "method": "DeSeG",
+        "dsc": 76.74,
+        "std": 0.25,
+        "hd95": 11.86,
+        "small": 66.53,
+        "worst": 56.24,
+        "ece": 13.84,
+        "organs": {
+          "aor": 82.38,
+          "gal": 56.24,
+          "kid_l": 83.62,
+          "kid_r": 79.48,
+          "liv": 93.12,
+          "pan": 60.96,
+          "spl": 84.86,
+          "sto": 73.26
+        }
+      }
+    ],
+    "high": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 56.42,
+        "std": 0.86,
+        "hd95": 82.45,
+        "small": 49.24,
+        "worst": 33.42,
+        "ece": 26.18,
+        "organs": {
+          "aor": 72.64,
+          "gal": 33.42,
+          "kid_l": 68.85,
+          "kid_r": 56.12,
+          "liv": 73.18,
+          "pan": 41.65,
+          "spl": 55.84,
+          "sto": 49.66
+        }
+      },
+      {
+        "method": "Forward-T",
+        "dsc": 62.14,
+        "std": 0.72,
+        "hd95": 54.28,
+        "small": 48.84,
+        "worst": 31.86,
+        "ece": 22.84,
+        "organs": {
+          "aor": 73.42,
+          "gal": 31.86,
+          "kid_l": 68.24,
+          "kid_r": 62.18,
+          "liv": 84.62,
+          "pan": 41.24,
+          "spl": 74.18,
+          "sto": 61.38
+        }
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 64.63,
+        "std": 0.65,
+        "hd95": 46.15,
+        "small": 51.21,
+        "worst": 34.92,
+        "ece": 20.46,
+        "organs": {
+          "aor": 74.86,
+          "gal": 34.92,
+          "kid_l": 71.18,
+          "kid_r": 65.42,
+          "liv": 86.14,
+          "pan": 43.86,
+          "spl": 76.42,
+          "sto": 64.24
+        }
+      },
+      {
+        "method": "Co-Teaching",
+        "dsc": 55.59,
+        "std": 0.94,
+        "hd95": 46.82,
+        "small": 38.85,
+        "worst": 21.45,
+        "ece": 34.26,
+        "organs": {
+          "aor": 63.84,
+          "gal": 21.45,
+          "kid_l": 62.18,
+          "kid_r": 59.42,
+          "liv": 81.64,
+          "pan": 31.26,
+          "spl": 71.48,
+          "sto": 53.45
+        }
+      },
+      {
+        "method": "JoCoR",
+        "dsc": 58.07,
+        "std": 0.88,
+        "hd95": 42.15,
+        "small": 41.76,
+        "worst": 24.68,
+        "ece": 31.18,
+        "organs": {
+          "aor": 66.42,
+          "gal": 24.68,
+          "kid_l": 65.12,
+          "kid_r": 62.35,
+          "liv": 83.24,
+          "pan": 34.18,
+          "spl": 73.62,
+          "sto": 54.95
+        }
+      },
+      {
+        "method": "RMD",
+        "dsc": 56.33,
+        "std": 0.76,
+        "hd95": 86.24,
+        "small": 46.89,
+        "worst": 22.84,
+        "ece": 18.45,
+        "organs": {
+          "aor": 76.48,
+          "gal": 22.84,
+          "kid_l": 67.42,
+          "kid_r": 62.85,
+          "liv": 71.64,
+          "pan": 41.36,
+          "spl": 57.18,
+          "sto": 50.87
+        }
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 68.58,
+        "std": 0.55,
+        "hd95": 32.18,
+        "small": 52.17,
+        "worst": 35.18,
+        "ece": 18.74,
+        "organs": {
+          "aor": 75.42,
+          "gal": 35.18,
+          "kid_l": 79.84,
+          "kid_r": 72.16,
+          "liv": 87.45,
+          "pan": 45.92,
+          "spl": 83.68,
+          "sto": 68.99
+        }
+      },
+      {
+        "method": "RUE",
+        "dsc": 63.42,
+        "std": 0.64,
+        "hd95": 58.62,
+        "small": 47.21,
+        "worst": 33.24,
+        "ece": 10.68,
+        "organs": {
+          "aor": 68.12,
+          "gal": 33.24,
+          "kid_l": 67.18,
+          "kid_r": 57.24,
+          "liv": 88.72,
+          "pan": 40.28,
+          "spl": 82.54,
+          "sto": 70.04
+        }
+      },
+      {
+        "method": "CLCS",
+        "dsc": 63.56,
+        "std": 0.61,
+        "hd95": 56.4,
+        "small": 53.06,
+        "worst": 40.18,
+        "ece": 20.82,
+        "organs": {
+          "aor": 75.34,
+          "gal": 40.18,
+          "kid_l": 76.92,
+          "kid_r": 65.48,
+          "liv": 76.42,
+          "pan": 43.65,
+          "spl": 77.12,
+          "sto": 53.37
+        }
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 65.14,
+        "std": 0.68,
+        "hd95": 31.45,
+        "small": 50.64,
+        "worst": 34.18,
+        "ece": 22.14,
+        "organs": {
+          "aor": 72.86,
+          "gal": 34.18,
+          "kid_l": 74.65,
+          "kid_r": 71.42,
+          "liv": 86.28,
+          "pan": 44.88,
+          "spl": 76.94,
+          "sto": 59.91
+        }
+      },
+      {
+        "method": "BSC",
+        "dsc": 53.83,
+        "std": 0.74,
+        "hd95": 84.16,
+        "small": 43.75,
+        "worst": 18.42,
+        "ece": 17.42,
+        "organs": {
+          "aor": 75.18,
+          "gal": 18.42,
+          "kid_l": 59.64,
+          "kid_r": 54.18,
+          "liv": 76.85,
+          "pan": 37.64,
+          "spl": 54.62,
+          "sto": 54.11
+        }
+      },
+      {
+        "method": "DeSeG",
+        "dsc": 74.68,
+        "std": 0.29,
+        "hd95": 15.12,
+        "small": 61.42,
+        "worst": 49.15,
+        "ece": 15.48,
+        "organs": {
+          "aor": 79.86,
+          "gal": 49.15,
+          "kid_l": 82.94,
+          "kid_r": 78.62,
+          "liv": 92.18,
+          "pan": 55.25,
+          "spl": 83.86,
+          "sto": 75.58
+        }
+      }
+    ]
+  },
+  "synapse_high": [
+    {
+      "method": "Clean-label reference (CE+Dice)",
+      "dsc": 78.21,
+      "std": 0.19,
+      "hd95": 13.42,
+      "small": 67.52,
+      "worst": 56.45,
+      "ece": 13.18,
+      "organs": {
+        "aor": 84.92,
+        "gal": 56.45,
+        "kid_l": 84.24,
+        "kid_r": 81.48,
+        "liv": 93.86,
+        "pan": 61.18,
+        "spl": 85.42,
+        "sto": 78.13
+      }
+    },
+    {
+      "method": "Clean-label reference (DeSeG)",
+      "dsc": 79.63,
+      "std": 0.16,
+      "hd95": 10.48,
+      "small": 69.77,
+      "worst": 59.82,
+      "ece": 12.64,
+      "organs": {
+        "aor": 85.64,
+        "gal": 59.82,
+        "kid_l": 85.12,
+        "kid_r": 82.56,
+        "liv": 94.34,
+        "pan": 63.84,
+        "spl": 86.28,
+        "sto": 79.44
+      }
+    },
+    {
+      "method": "Baseline (CE+Dice)",
+      "dsc": 56.42,
+      "std": 0.86,
+      "hd95": 82.45,
+      "small": 49.24,
+      "worst": 33.42,
+      "ece": 26.18,
+      "organs": {
+        "aor": 72.64,
+        "gal": 33.42,
+        "kid_l": 68.85,
+        "kid_r": 56.12,
+        "liv": 73.18,
+        "pan": 41.65,
+        "spl": 55.84,
+        "sto": 49.66
+      }
+    },
+    {
+      "method": "Forward-T",
+      "dsc": 62.14,
+      "std": 0.72,
+      "hd95": 54.28,
+      "small": 48.84,
+      "worst": 31.86,
+      "ece": 22.84,
+      "organs": {
+        "aor": 73.42,
+        "gal": 31.86,
+        "kid_l": 68.24,
+        "kid_r": 62.18,
+        "liv": 84.62,
+        "pan": 41.24,
+        "spl": 74.18,
+        "sto": 61.38
+      }
+    },
+    {
+      "method": "JCA-LC",
+      "dsc": 64.63,
+      "std": 0.65,
+      "hd95": 46.15,
+      "small": 51.21,
+      "worst": 34.92,
+      "ece": 20.46,
+      "organs": {
+        "aor": 74.86,
+        "gal": 34.92,
+        "kid_l": 71.18,
+        "kid_r": 65.42,
+        "liv": 86.14,
+        "pan": 43.86,
+        "spl": 76.42,
+        "sto": 64.24
+      }
+    },
+    {
+      "method": "Co-Teaching",
+      "dsc": 55.59,
+      "std": 0.94,
+      "hd95": 46.82,
+      "small": 38.85,
+      "worst": 21.45,
+      "ece": 34.26,
+      "organs": {
+        "aor": 63.84,
+        "gal": 21.45,
+        "kid_l": 62.18,
+        "kid_r": 59.42,
+        "liv": 81.64,
+        "pan": 31.26,
+        "spl": 71.48,
+        "sto": 53.45
+      }
+    },
+    {
+      "method": "JoCoR",
+      "dsc": 58.07,
+      "std": 0.88,
+      "hd95": 42.15,
+      "small": 41.76,
+      "worst": 24.68,
+      "ece": 31.18,
+      "organs": {
+        "aor": 66.42,
+        "gal": 24.68,
+        "kid_l": 65.12,
+        "kid_r": 62.35,
+        "liv": 83.24,
+        "pan": 34.18,
+        "spl": 73.62,
+        "sto": 54.95
+      }
+    },
+    {
+      "method": "RMD",
+      "dsc": 56.33,
+      "std": 0.76,
+      "hd95": 86.24,
+      "small": 46.89,
+      "worst": 22.84,
+      "ece": 18.45,
+      "organs": {
+        "aor": 76.48,
+        "gal": 22.84,
+        "kid_l": 67.42,
+        "kid_r": 62.85,
+        "liv": 71.64,
+        "pan": 41.36,
+        "spl": 57.18,
+        "sto": 50.87
+      }
+    },
+    {
+      "method": "SEAMAL",
+      "dsc": 68.58,
+      "std": 0.55,
+      "hd95": 32.18,
+      "small": 52.17,
+      "worst": 35.18,
+      "ece": 18.74,
+      "organs": {
+        "aor": 75.42,
+        "gal": 35.18,
+        "kid_l": 79.84,
+        "kid_r": 72.16,
+        "liv": 87.45,
+        "pan": 45.92,
+        "spl": 83.68,
+        "sto": 68.99
+      }
+    },
+    {
+      "method": "RUE",
+      "dsc": 63.42,
+      "std": 0.64,
+      "hd95": 58.62,
+      "small": 47.21,
+      "worst": 33.24,
+      "ece": 10.68,
+      "organs": {
+        "aor": 68.12,
+        "gal": 33.24,
+        "kid_l": 67.18,
+        "kid_r": 57.24,
+        "liv": 88.72,
+        "pan": 40.28,
+        "spl": 82.54,
+        "sto": 70.04
+      }
+    },
+    {
+      "method": "CLCS",
+      "dsc": 63.56,
+      "std": 0.61,
+      "hd95": 56.4,
+      "small": 53.06,
+      "worst": 40.18,
+      "ece": 20.82,
+      "organs": {
+        "aor": 75.34,
+        "gal": 40.18,
+        "kid_l": 76.92,
+        "kid_r": 65.48,
+        "liv": 76.42,
+        "pan": 43.65,
+        "spl": 77.12,
+        "sto": 53.37
+      }
+    },
+    {
+      "method": "GSD-Net",
+      "dsc": 65.14,
+      "std": 0.68,
+      "hd95": 31.45,
+      "small": 50.64,
+      "worst": 34.18,
+      "ece": 22.14,
+      "organs": {
+        "aor": 72.86,
+        "gal": 34.18,
+        "kid_l": 74.65,
+        "kid_r": 71.42,
+        "liv": 86.28,
+        "pan": 44.88,
+        "spl": 76.94,
+        "sto": 59.91
+      }
+    },
+    {
+      "method": "BSC",
+      "dsc": 53.83,
+      "std": 0.74,
+      "hd95": 84.16,
+      "small": 43.75,
+      "worst": 18.42,
+      "ece": 17.42,
+      "organs": {
+        "aor": 75.18,
+        "gal": 18.42,
+        "kid_l": 59.64,
+        "kid_r": 54.18,
+        "liv": 76.85,
+        "pan": 37.64,
+        "spl": 54.62,
+        "sto": 54.11
+      }
+    },
+    {
+      "method": "DeSeG",
+      "dsc": 74.68,
+      "std": 0.29,
+      "hd95": 15.12,
+      "small": 61.42,
+      "worst": 49.15,
+      "ece": 15.48,
+      "organs": {
+        "aor": 79.86,
+        "gal": 49.15,
+        "kid_l": 82.94,
+        "kid_r": 78.62,
+        "liv": 92.18,
+        "pan": 55.25,
+        "spl": 83.86,
+        "sto": 75.58
+      }
+    }
+  ],
+  "acdc_n": {
+    "clean_refs": [
+      {
+        "method": "Clean-label reference (CE+Dice)",
+        "dsc": 86.73,
+        "std": 0.16,
+        "hd95": 1.54,
+        "ece": 10.28,
+        "rv": 86.04,
+        "myo": 83.18,
+        "lv": 90.96
+      },
+      {
+        "method": "Clean-label reference (DeSeG)",
+        "dsc": 87.9,
+        "std": 0.14,
+        "hd95": 1.38,
+        "ece": 9.84,
+        "rv": 87.24,
+        "myo": 84.62,
+        "lv": 91.84
+      }
+    ],
+    "low": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 85.18,
+        "std": 0.24,
+        "hd95": 2.18,
+        "ece": 10.74,
+        "rv": 85.36,
+        "myo": 81.08,
+        "lv": 89.1
+      },
+      {
+        "method": "Forward-T",
+        "dsc": 84.31,
+        "std": 0.32,
+        "hd95": 2.34,
+        "ece": 11.42,
+        "rv": 84.12,
+        "myo": 80.18,
+        "lv": 88.64
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 84.95,
+        "std": 0.29,
+        "hd95": 2.12,
+        "ece": 10.56,
+        "rv": 84.68,
+        "myo": 81.14,
+        "lv": 89.02
+      },
+      {
+        "method": "Co-Teaching",
+        "dsc": 80.42,
+        "std": 0.58,
+        "hd95": 4.86,
+        "ece": 18.42,
+        "rv": 80.12,
+        "myo": 74.68,
+        "lv": 86.46
+      },
+      {
+        "method": "JoCoR",
+        "dsc": 81.65,
+        "std": 0.51,
+        "hd95": 4.12,
+        "ece": 16.85,
+        "rv": 81.45,
+        "myo": 76.24,
+        "lv": 87.26
+      },
+      {
+        "method": "RMD",
+        "dsc": 83.81,
+        "std": 0.35,
+        "hd95": 3.04,
+        "ece": 8.86,
+        "rv": 83.95,
+        "myo": 79.72,
+        "lv": 87.75
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 84.02,
+        "std": 0.32,
+        "hd95": 1.98,
+        "ece": 12.94,
+        "rv": 83.48,
+        "myo": 80.12,
+        "lv": 88.46
+      },
+      {
+        "method": "RUE",
+        "dsc": 84.98,
+        "std": 0.28,
+        "hd95": 1.72,
+        "ece": 9.18,
+        "rv": 83.32,
+        "myo": 82.06,
+        "lv": 89.56
+      },
+      {
+        "method": "CLCS",
+        "dsc": 85.22,
+        "std": 0.27,
+        "hd95": 1.96,
+        "ece": 9.72,
+        "rv": 84.62,
+        "myo": 81.84,
+        "lv": 89.2
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 84.16,
+        "std": 0.36,
+        "hd95": 2.48,
+        "ece": 13.64,
+        "rv": 84.18,
+        "myo": 79.64,
+        "lv": 88.66
+      },
+      {
+        "method": "BSC",
+        "dsc": 84.28,
+        "std": 0.33,
+        "hd95": 2.08,
+        "ece": 4.12,
+        "rv": 83.84,
+        "myo": 80.36,
+        "lv": 88.64
+      },
+      {
+        "method": "DeSeG",
+        "dsc": 85.64,
+        "std": 0.21,
+        "hd95": 1.66,
+        "ece": 11.18,
+        "rv": 85.46,
+        "myo": 82.18,
+        "lv": 89.28
+      }
+    ],
+    "mid": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 74.26,
+        "std": 0.54,
+        "hd95": 6.84,
+        "ece": 18.24,
+        "rv": 72.86,
+        "myo": 70.64,
+        "lv": 79.28
+      },
+      {
+        "method": "Forward-T",
+        "dsc": 76.25,
+        "std": 0.52,
+        "hd95": 5.42,
+        "ece": 16.48,
+        "rv": 74.62,
+        "myo": 72.18,
+        "lv": 81.94
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 78.34,
+        "std": 0.47,
+        "hd95": 4.64,
+        "ece": 15.12,
+        "rv": 76.84,
+        "myo": 74.62,
+        "lv": 83.56
+      },
+      {
+        "method": "Co-Teaching",
+        "dsc": 69.45,
+        "std": 0.82,
+        "hd95": 9.65,
+        "ece": 26.48,
+        "rv": 69.14,
+        "myo": 62.45,
+        "lv": 76.76
+      },
+      {
+        "method": "JoCoR",
+        "dsc": 71.28,
+        "std": 0.74,
+        "hd95": 8.42,
+        "ece": 23.95,
+        "rv": 71.18,
+        "myo": 64.82,
+        "lv": 77.84
+      },
+      {
+        "method": "RMD",
+        "dsc": 74.73,
+        "std": 0.56,
+        "hd95": 7.28,
+        "ece": 9.84,
+        "rv": 70.62,
+        "myo": 74.45,
+        "lv": 79.12
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 77.89,
+        "std": 0.46,
+        "hd95": 3.62,
+        "ece": 18.42,
+        "rv": 76.64,
+        "myo": 71.85,
+        "lv": 85.18
+      },
+      {
+        "method": "RUE",
+        "dsc": 81.92,
+        "std": 0.41,
+        "hd95": 2.24,
+        "ece": 7.85,
+        "rv": 80.18,
+        "myo": 78.24,
+        "lv": 87.34
+      },
+      {
+        "method": "CLCS",
+        "dsc": 77.55,
+        "std": 0.49,
+        "hd95": 5.12,
+        "ece": 14.86,
+        "rv": 74.65,
+        "myo": 75.62,
+        "lv": 82.38
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 78.54,
+        "std": 0.49,
+        "hd95": 4.18,
+        "ece": 16.92,
+        "rv": 78.64,
+        "myo": 72.85,
+        "lv": 84.13
+      },
+      {
+        "method": "BSC",
+        "dsc": 74.92,
+        "std": 0.53,
+        "hd95": 6.24,
+        "ece": 4.28,
+        "rv": 71.12,
+        "myo": 74.68,
+        "lv": 78.96
+      },
+      {
+        "method": "DeSeG",
+        "dsc": 83.85,
+        "std": 0.27,
+        "hd95": 2.08,
+        "ece": 12.92,
+        "rv": 84.12,
+        "myo": 80.48,
+        "lv": 86.95
+      }
+    ],
+    "high": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 62.48,
+        "std": 0.92,
+        "hd95": 8.46,
+        "ece": 27.12,
+        "rv": 65.54,
+        "myo": 50.62,
+        "lv": 71.28
+      },
+      {
+        "method": "Forward-T",
+        "dsc": 62.65,
+        "std": 0.78,
+        "hd95": 7.64,
+        "ece": 24.86,
+        "rv": 63.48,
+        "myo": 49.84,
+        "lv": 74.62
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 65.47,
+        "std": 0.72,
+        "hd95": 6.82,
+        "ece": 22.14,
+        "rv": 66.12,
+        "myo": 53.46,
+        "lv": 76.84
+      },
+      {
+        "method": "Co-Teaching",
+        "dsc": 57.92,
+        "std": 1.05,
+        "hd95": 13.84,
+        "ece": 34.62,
+        "rv": 58.42,
+        "myo": 44.18,
+        "lv": 71.16
+      },
+      {
+        "method": "JoCoR",
+        "dsc": 60.34,
+        "std": 0.96,
+        "hd95": 11.42,
+        "ece": 31.28,
+        "rv": 60.85,
+        "myo": 47.24,
+        "lv": 72.93
+      },
+      {
+        "method": "RMD",
+        "dsc": 61.48,
+        "std": 0.84,
+        "hd95": 11.18,
+        "ece": 15.64,
+        "rv": 60.24,
+        "myo": 56.85,
+        "lv": 67.35
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 62.8,
+        "std": 0.76,
+        "hd95": 7.12,
+        "ece": 31.84,
+        "rv": 59.14,
+        "myo": 51.62,
+        "lv": 77.64
+      },
+      {
+        "method": "RUE",
+        "dsc": 65.42,
+        "std": 0.68,
+        "hd95": 5.84,
+        "ece": 17.92,
+        "rv": 66.48,
+        "myo": 52.42,
+        "lv": 77.36
+      },
+      {
+        "method": "CLCS",
+        "dsc": 61.5,
+        "std": 0.78,
+        "hd95": 7.96,
+        "ece": 28.14,
+        "rv": 65.18,
+        "myo": 43.45,
+        "lv": 75.86
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 66.85,
+        "std": 0.74,
+        "hd95": 6.15,
+        "ece": 22.84,
+        "rv": 67.84,
+        "myo": 54.62,
+        "lv": 78.09
+      },
+      {
+        "method": "BSC",
+        "dsc": 57.91,
+        "std": 0.85,
+        "hd95": 9.94,
+        "ece": 8.95,
+        "rv": 58.92,
+        "myo": 46.48,
+        "lv": 68.34
+      },
+      {
+        "method": "DeSeG",
+        "dsc": 77.14,
+        "std": 0.33,
+        "hd95": 3.58,
+        "ece": 19.64,
+        "rv": 79.32,
+        "myo": 70.96,
+        "lv": 81.14
+      }
+    ]
+  },
+  "acdc_high": [
+    {
+      "method": "Clean-label reference (CE+Dice)",
+      "dsc": 86.73,
+      "std": 0.16,
+      "hd95": 1.54,
+      "ece": 10.28,
+      "rv": 86.04,
+      "myo": 83.18,
+      "lv": 90.96
+    },
+    {
+      "method": "Clean-label reference (DeSeG)",
+      "dsc": 87.9,
+      "std": 0.14,
+      "hd95": 1.38,
+      "ece": 9.84,
+      "rv": 87.24,
+      "myo": 84.62,
+      "lv": 91.84
+    },
+    {
+      "method": "Baseline (CE+Dice)",
+      "dsc": 62.48,
+      "std": 0.92,
+      "hd95": 8.46,
+      "ece": 27.12,
+      "rv": 65.54,
+      "myo": 50.62,
+      "lv": 71.28
+    },
+    {
+      "method": "Forward-T",
+      "dsc": 62.65,
+      "std": 0.78,
+      "hd95": 7.64,
+      "ece": 24.86,
+      "rv": 63.48,
+      "myo": 49.84,
+      "lv": 74.62
+    },
+    {
+      "method": "JCA-LC",
+      "dsc": 65.47,
+      "std": 0.72,
+      "hd95": 6.82,
+      "ece": 22.14,
+      "rv": 66.12,
+      "myo": 53.46,
+      "lv": 76.84
+    },
+    {
+      "method": "Co-Teaching",
+      "dsc": 57.92,
+      "std": 1.05,
+      "hd95": 13.84,
+      "ece": 34.62,
+      "rv": 58.42,
+      "myo": 44.18,
+      "lv": 71.16
+    },
+    {
+      "method": "JoCoR",
+      "dsc": 60.34,
+      "std": 0.96,
+      "hd95": 11.42,
+      "ece": 31.28,
+      "rv": 60.85,
+      "myo": 47.24,
+      "lv": 72.93
+    },
+    {
+      "method": "RMD",
+      "dsc": 61.48,
+      "std": 0.84,
+      "hd95": 11.18,
+      "ece": 15.64,
+      "rv": 60.24,
+      "myo": 56.85,
+      "lv": 67.35
+    },
+    {
+      "method": "SEAMAL",
+      "dsc": 62.8,
+      "std": 0.76,
+      "hd95": 7.12,
+      "ece": 31.84,
+      "rv": 59.14,
+      "myo": 51.62,
+      "lv": 77.64
+    },
+    {
+      "method": "RUE",
+      "dsc": 65.42,
+      "std": 0.68,
+      "hd95": 5.84,
+      "ece": 17.92,
+      "rv": 66.48,
+      "myo": 52.42,
+      "lv": 77.36
+    },
+    {
+      "method": "CLCS",
+      "dsc": 61.5,
+      "std": 0.78,
+      "hd95": 7.96,
+      "ece": 28.14,
+      "rv": 65.18,
+      "myo": 43.45,
+      "lv": 75.86
+    },
+    {
+      "method": "GSD-Net",
+      "dsc": 66.85,
+      "std": 0.74,
+      "hd95": 6.15,
+      "ece": 22.84,
+      "rv": 67.84,
+      "myo": 54.62,
+      "lv": 78.09
+    },
+    {
+      "method": "BSC",
+      "dsc": 57.91,
+      "std": 0.85,
+      "hd95": 9.94,
+      "ece": 8.95,
+      "rv": 58.92,
+      "myo": 46.48,
+      "lv": 68.34
+    },
+    {
+      "method": "DeSeG",
+      "dsc": 77.14,
+      "std": 0.33,
+      "hd95": 3.58,
+      "ece": 19.64,
+      "rv": 79.32,
+      "myo": 70.96,
+      "lv": 81.14
+    }
+  ],
+  "multi_realization_high": {
+    "Synapse-N": {
+      "realizations": 3,
+      "seeds_per_realization": 4,
+      "deseg_mean": 74.61,
+      "deseg_std": 0.34,
+      "strongest_peer": "SEAMAL",
+      "peer_mean": 68.45,
+      "peer_std": 0.47,
+      "gsdnet_mean": 65.05,
+      "gsdnet_std": 0.53,
+      "paired_diff": 6.16,
+      "range": [
+        6.07,
+        6.32
+      ],
+      "ci95": [
+        5.12,
+        7.2
+      ],
+      "positive_volumes": "12/12"
+    },
+    "ACDC-N": {
+      "realizations": 3,
+      "seeds_per_realization": 4,
+      "deseg_mean": 77.12,
+      "deseg_std": 0.34,
+      "strongest_peer": "GSD-Net",
+      "peer_mean": 66.76,
+      "peer_std": 0.48,
+      "seamal_mean": 65.18,
+      "seamal_std": 0.47,
+      "paired_diff": 10.37,
+      "range": [
+        10.27,
+        10.54
+      ],
+      "ci95": [
+        9.04,
+        11.7
+      ],
+      "positive_patients": "20/20"
+    }
+  },
+  "factorized_synapse": [
+    {
+      "method": "Baseline (CE+Dice)",
+      "sem_only": {
+        "dsc": 64.68,
+        "std": 0.62,
+        "hd95": 69.42,
+        "small": 51.84
+      },
+      "geo_only": {
+        "dsc": 75.82,
+        "std": 0.29,
+        "hd95": 12.48,
+        "small": 65.12
+      },
+      "coupled_high": {
+        "dsc": 56.42,
+        "std": 0.86,
+        "hd95": 82.45,
+        "small": 49.24
+      }
+    },
+    {
+      "method": "Forward-T",
+      "sem_only": {
+        "dsc": 67.42,
+        "std": 0.54,
+        "hd95": 36.84,
+        "small": 54.12
+      },
+      "geo_only": {
+        "dsc": 74.92,
+        "std": 0.32,
+        "hd95": 13.24,
+        "small": 63.48
+      },
+      "coupled_high": {
+        "dsc": 62.14,
+        "std": 0.72,
+        "hd95": 54.28,
+        "small": 48.84
+      }
+    },
+    {
+      "method": "JCA-LC",
+      "sem_only": {
+        "dsc": 69.28,
+        "std": 0.48,
+        "hd95": 29.46,
+        "small": 56.24
+      },
+      "geo_only": {
+        "dsc": 75.34,
+        "std": 0.3,
+        "hd95": 12.64,
+        "small": 64.16
+      },
+      "coupled_high": {
+        "dsc": 64.63,
+        "std": 0.65,
+        "hd95": 46.15,
+        "small": 51.21
+      }
+    },
+    {
+      "method": "Co-Teaching",
+      "sem_only": {
+        "dsc": 61.45,
+        "std": 0.79,
+        "hd95": 38.64,
+        "small": 43.28
+      },
+      "geo_only": {
+        "dsc": 71.84,
+        "std": 0.52,
+        "hd95": 18.92,
+        "small": 57.65
+      },
+      "coupled_high": {
+        "dsc": 55.59,
+        "std": 0.94,
+        "hd95": 46.82,
+        "small": 38.85
+      }
+    },
+    {
+      "method": "JoCoR",
+      "sem_only": {
+        "dsc": 63.12,
+        "std": 0.74,
+        "hd95": 35.18,
+        "small": 45.92
+      },
+      "geo_only": {
+        "dsc": 72.96,
+        "std": 0.48,
+        "hd95": 17.45,
+        "small": 59.42
+      },
+      "coupled_high": {
+        "dsc": 58.07,
+        "std": 0.88,
+        "hd95": 42.15,
+        "small": 41.76
+      }
+    },
+    {
+      "method": "RMD",
+      "sem_only": {
+        "dsc": 59.42,
+        "std": 0.68,
+        "hd95": 84.15,
+        "small": 50.65
+      },
+      "geo_only": {
+        "dsc": 75.74,
+        "std": 0.31,
+        "hd95": 13.54,
+        "small": 64.18
+      },
+      "coupled_high": {
+        "dsc": 56.33,
+        "std": 0.76,
+        "hd95": 86.24,
+        "small": 46.89
+      }
+    },
+    {
+      "method": "SEAMAL",
+      "sem_only": {
+        "dsc": 70.46,
+        "std": 0.44,
+        "hd95": 26.84,
+        "small": 55.64
+      },
+      "geo_only": {
+        "dsc": 75.68,
+        "std": 0.3,
+        "hd95": 12.26,
+        "small": 64.42
+      },
+      "coupled_high": {
+        "dsc": 68.58,
+        "std": 0.55,
+        "hd95": 32.18,
+        "small": 52.17
+      }
+    },
+    {
+      "method": "RUE",
+      "sem_only": {
+        "dsc": 65.84,
+        "std": 0.56,
+        "hd95": 49.82,
+        "small": 50.12
+      },
+      "geo_only": {
+        "dsc": 75.18,
+        "std": 0.32,
+        "hd95": 11.74,
+        "small": 62.64
+      },
+      "coupled_high": {
+        "dsc": 63.42,
+        "std": 0.64,
+        "hd95": 58.62,
+        "small": 47.21
+      }
+    },
+    {
+      "method": "CLCS",
+      "sem_only": {
+        "dsc": 68.15,
+        "std": 0.48,
+        "hd95": 43.25,
+        "small": 55.42
+      },
+      "geo_only": {
+        "dsc": 75.86,
+        "std": 0.31,
+        "hd95": 12.12,
+        "small": 64.95
+      },
+      "coupled_high": {
+        "dsc": 63.56,
+        "std": 0.61,
+        "hd95": 56.4,
+        "small": 53.06
+      }
+    },
+    {
+      "method": "GSD-Net",
+      "sem_only": {
+        "dsc": 66.74,
+        "std": 0.58,
+        "hd95": 30.14,
+        "small": 51.96
+      },
+      "geo_only": {
+        "dsc": 74.18,
+        "std": 0.38,
+        "hd95": 14.62,
+        "small": 61.84
+      },
+      "coupled_high": {
+        "dsc": 65.14,
+        "std": 0.68,
+        "hd95": 31.45,
+        "small": 50.64
+      }
+    },
+    {
+      "method": "BSC",
+      "sem_only": {
+        "dsc": 57.34,
+        "std": 0.69,
+        "hd95": 81.64,
+        "small": 42.18
+      },
+      "geo_only": {
+        "dsc": 72.34,
+        "std": 0.41,
+        "hd95": 12.58,
+        "small": 58.45
+      },
+      "coupled_high": {
+        "dsc": 53.83,
+        "std": 0.74,
+        "hd95": 84.16,
+        "small": 43.75
+      }
+    },
+    {
+      "method": "DeSeG",
+      "sem_only": {
+        "dsc": 75.28,
+        "std": 0.28,
+        "hd95": 12.94,
+        "small": 62.85
+      },
+      "geo_only": {
+        "dsc": 76.38,
+        "std": 0.23,
+        "hd95": 11.42,
+        "small": 66.18
+      },
+      "coupled_high": {
+        "dsc": 74.68,
+        "std": 0.29,
+        "hd95": 15.12,
+        "small": 61.42
+      }
+    }
+  ],
+  "ablation_synapse_high": [
+    {
+      "variant": "Baseline (CE+Dice)",
+      "dsc": 56.42,
+      "std": 0.86,
+      "hd95": 82.45,
+      "small": 49.24,
+      "worst": 33.42,
+      "ece": 26.18,
+      "t_mae": null,
+      "abs_fpr": 1.84
+    },
+    {
+      "variant": "+ EMA Teacher Only",
+      "dsc": 64.96,
+      "std": 0.58,
+      "hd95": 34.12,
+      "small": 50.28,
+      "worst": 36.85,
+      "ece": 24.42,
+      "t_mae": 0.0714,
+      "abs_fpr": 1.12
+    },
+    {
+      "variant": "+ Geo-SDF",
+      "dsc": 68.54,
+      "std": 0.49,
+      "hd95": 16.82,
+      "small": 51.94,
+      "worst": 41.18,
+      "ece": 19.12,
+      "t_mae": 0.0714,
+      "abs_fpr": 0.68
+    },
+    {
+      "variant": "+ Core APNTE (w/o Pos.)",
+      "dsc": 71.84,
+      "std": 0.42,
+      "hd95": 16.52,
+      "small": 56.92,
+      "worst": 43.84,
+      "ece": 17.12,
+      "t_mae": 0.0224,
+      "abs_fpr": 0.54
+    },
+    {
+      "variant": "+ Chirality Fourier Pos.",
+      "dsc": 72.86,
+      "std": 0.37,
+      "hd95": 15.88,
+      "small": 58.54,
+      "worst": 46.12,
+      "ece": 16.45,
+      "t_mae": 0.0184,
+      "abs_fpr": 0.44
+    },
+    {
+      "variant": "+ CB-OTR (w/o Proto. Align.)",
+      "dsc": 73.74,
+      "std": 0.34,
+      "hd95": 15.62,
+      "small": 59.86,
+      "worst": 47.12,
+      "ece": 16.02,
+      "t_mae": 0.0168,
+      "abs_fpr": 0.41
+    },
+    {
+      "variant": "DeSeG (Full, + Con)",
+      "dsc": 74.68,
+      "std": 0.29,
+      "hd95": 15.12,
+      "small": 61.42,
+      "worst": 49.15,
+      "ece": 15.48,
+      "t_mae": 0.0158,
+      "abs_fpr": 0.38
+    },
+    {
+      "variant": "DeSeG (w/o APNTE, \\mathbfT\\equiv\\mathbfI)",
+      "dsc": 71.18,
+      "std": 0.42,
+      "hd95": 16.42,
+      "small": 56.48,
+      "worst": 43.12,
+      "ece": 17.64,
+      "t_mae": 0.0714,
+      "abs_fpr": 0.56
+    },
+    {
+      "variant": "DeSeG (Global APNTE, w/o Core Mask)",
+      "dsc": 70.82,
+      "std": 0.46,
+      "hd95": 20.64,
+      "small": 55.46,
+      "worst": 41.84,
+      "ece": 17.82,
+      "t_mae": 0.0412,
+      "abs_fpr": 0.86
+    },
+    {
+      "variant": "DeSeG (Obs.-Mask Dist. Core)",
+      "dsc": 72.18,
+      "std": 0.4,
+      "hd95": 18.42,
+      "small": 57.12,
+      "worst": 44.16,
+      "ece": 16.92,
+      "t_mae": 0.0286,
+      "abs_fpr": 0.62
+    },
+    {
+      "variant": "DeSeG (Conf.-Only Core, Matched)",
+      "dsc": 72.54,
+      "std": 0.39,
+      "hd95": 17.64,
+      "small": 57.86,
+      "worst": 44.92,
+      "ece": 16.68,
+      "t_mae": 0.0242,
+      "abs_fpr": 0.56
+    },
+    {
+      "variant": "DeSeG (Entropy Proxy, w/o Geo)",
+      "dsc": 71.46,
+      "std": 0.44,
+      "hd95": 21.84,
+      "small": 56.18,
+      "worst": 43.26,
+      "ece": 17.36,
+      "t_mae": 0.0246,
+      "abs_fpr": 0.74
+    },
+    {
+      "variant": "DeSeG (Per-Pixel Softmax, \\tau_\\mathrmot=0)",
+      "dsc": 73.16,
+      "std": 0.36,
+      "hd95": 16.38,
+      "small": 58.46,
+      "worst": 44.84,
+      "ece": 16.18,
+      "t_mae": 0.0169,
+      "abs_fpr": 0.34
+    },
+    {
+      "variant": "DeSeG (Balanced Sinkhorn, \\tau_\\mathrmot\\to1)",
+      "dsc": 72.42,
+      "std": 0.41,
+      "hd95": 19.48,
+      "small": 57.62,
+      "worst": 43.95,
+      "ece": 16.94,
+      "t_mae": 0.0176,
+      "abs_fpr": 3.42
+    },
+    {
+      "variant": "DeSeG (w/o Selective Gate g_i)",
+      "dsc": 73.54,
+      "std": 0.35,
+      "hd95": 16.28,
+      "small": 59.42,
+      "worst": 46.84,
+      "ece": 16.24,
+      "t_mae": 0.0171,
+      "abs_fpr": 0.52
+    },
+    {
+      "variant": "DeSeG (Fixed d_\\max=15 px)",
+      "dsc": 73.28,
+      "std": 0.36,
+      "hd95": 16.54,
+      "small": 57.84,
+      "worst": 43.62,
+      "ece": 16.38,
+      "t_mae": 0.0182,
+      "abs_fpr": 0.49
+    },
+    {
+      "variant": "DeSeG (Raw (x,y) Coords, w/o Fourier)",
+      "dsc": 73.64,
+      "std": 0.35,
+      "hd95": 15.94,
+      "small": 59.64,
+      "worst": 46.88,
+      "ece": 16.18,
+      "t_mae": 0.0174,
+      "abs_fpr": 0.45
+    },
+    {
+      "variant": "DeSeG (+ Edge, \\lambda_\\mathrmedge=0.02)",
+      "dsc": 73.12,
+      "std": 0.38,
+      "hd95": 16.84,
+      "small": 58.95,
+      "worst": 44.62,
+      "ece": 16.12,
+      "t_mae": 0.0162,
+      "abs_fpr": 0.46
+    }
+  ],
+  "backbone_efficiency": {
+    "ConvNeXt-Tiny": [
+      {
+        "method": "Clean-label reference (CE+Dice)",
+        "train_params": "29.21M",
+        "infer_params": "29.21M",
+        "train_time_s": 332.4,
+        "infer_ms": 4.1,
+        "dsc": 77.84,
+        "std": 0.21,
+        "hd95": 14.12,
+        "small": 68.64,
+        "worst": 56.92
+      },
+      {
+        "method": "Baseline (CE+Dice)",
+        "train_params": "29.21M",
+        "infer_params": "29.21M",
+        "train_time_s": 334.8,
+        "infer_ms": 4.1,
+        "dsc": 66.34,
+        "std": 0.61,
+        "hd95": 56.84,
+        "small": 53.42,
+        "worst": 41.18
+      },
+      {
+        "method": "Forward-T (Single-Net)",
+        "train_params": "29.21M",
+        "infer_params": "29.21M",
+        "train_time_s": 348.2,
+        "infer_ms": 4.1,
+        "dsc": 65.18,
+        "std": 0.64,
+        "hd95": 48.24,
+        "small": 51.86,
+        "worst": 36.42
+      },
+      {
+        "method": "JCA-LC (Single-Net)",
+        "train_params": "29.21M",
+        "infer_params": "29.21M",
+        "train_time_s": 364.5,
+        "infer_ms": 4.1,
+        "dsc": 67.84,
+        "std": 0.52,
+        "hd95": 38.62,
+        "small": 53.94,
+        "worst": 39.85
+      },
+      {
+        "method": "RMD (Dual-Net)",
+        "train_params": "58.42M",
+        "infer_params": "29.21M",
+        "train_time_s": 558.4,
+        "infer_ms": 4.1,
+        "dsc": 62.64,
+        "std": 0.68,
+        "hd95": 71.25,
+        "small": 49.85,
+        "worst": 30.14
+      },
+      {
+        "method": "SEAMAL (Single-Net)",
+        "train_params": "29.21M",
+        "infer_params": "29.21M",
+        "train_time_s": 366.2,
+        "infer_ms": 4.1,
+        "dsc": 70.12,
+        "std": 0.44,
+        "hd95": 24.18,
+        "small": 54.82,
+        "worst": 39.46
+      },
+      {
+        "method": "RUE (Single-Net)",
+        "train_params": "29.21M",
+        "infer_params": "29.21M",
+        "train_time_s": 382.6,
+        "infer_ms": 4.1,
+        "dsc": 67.92,
+        "std": 0.51,
+        "hd95": 36.48,
+        "small": 53.64,
+        "worst": 38.92
+      },
+      {
+        "method": "CLCS (Dual-Net)",
+        "train_params": "59.01M",
+        "infer_params": "29.21M",
+        "train_time_s": 548.2,
+        "infer_ms": 4.1,
+        "dsc": 69.48,
+        "std": 0.46,
+        "hd95": 21.14,
+        "small": 55.46,
+        "worst": 42.15
+      },
+      {
+        "method": "GSD-Net (Dual-Net)",
+        "train_params": "58.42M",
+        "infer_params": "29.21M",
+        "train_time_s": 762.4,
+        "infer_ms": 4.1,
+        "dsc": 67.42,
+        "std": 0.54,
+        "hd95": 26.84,
+        "small": 52.86,
+        "worst": 37.94
+      },
+      {
+        "method": "BSC (Single-Net)",
+        "train_params": "29.21M",
+        "infer_params": "29.21M",
+        "train_time_s": 518.6,
+        "infer_ms": 4.1,
+        "dsc": 59.46,
+        "std": 0.69,
+        "hd95": 68.42,
+        "small": 47.62,
+        "worst": 25.84
+      },
+      {
+        "method": "DeSeG (\\mathbfT_\\mathrmMAE=0.0149)",
+        "train_params": "29.34M",
+        "infer_params": "29.21M",
+        "train_time_s": 528.4,
+        "infer_ms": 4.1,
+        "dsc": 73.92,
+        "std": 0.3,
+        "hd95": 15.46,
+        "small": 60.95,
+        "worst": 49.86
+      }
+    ],
+    "ResNet-34": [
+      {
+        "method": "Clean-label reference (CE+Dice)",
+        "train_params": "22.63M",
+        "infer_params": "22.63M",
+        "train_time_s": 272.6,
+        "infer_ms": 2.8,
+        "dsc": 78.21,
+        "std": 0.19,
+        "hd95": 13.42,
+        "small": 67.52,
+        "worst": 56.45
+      },
+      {
+        "method": "Baseline (CE+Dice)",
+        "train_params": "22.63M",
+        "infer_params": "22.63M",
+        "train_time_s": 274.2,
+        "infer_ms": 2.8,
+        "dsc": 56.42,
+        "std": 0.86,
+        "hd95": 82.45,
+        "small": 49.24,
+        "worst": 33.42
+      },
+      {
+        "method": "Forward-T (Single-Net)",
+        "train_params": "22.63M",
+        "infer_params": "22.63M",
+        "train_time_s": 286.4,
+        "infer_ms": 2.8,
+        "dsc": 62.14,
+        "std": 0.72,
+        "hd95": 54.28,
+        "small": 48.84,
+        "worst": 31.86
+      },
+      {
+        "method": "JCA-LC (Single-Net)",
+        "train_params": "22.63M",
+        "infer_params": "22.63M",
+        "train_time_s": 298.6,
+        "infer_ms": 2.8,
+        "dsc": 64.63,
+        "std": 0.65,
+        "hd95": 46.15,
+        "small": 51.21,
+        "worst": 34.92
+      },
+      {
+        "method": "RMD (Dual-Net)",
+        "train_params": "45.26M",
+        "infer_params": "22.63M",
+        "train_time_s": 468.5,
+        "infer_ms": 2.8,
+        "dsc": 56.33,
+        "std": 0.76,
+        "hd95": 86.24,
+        "small": 46.89,
+        "worst": 22.84
+      },
+      {
+        "method": "SEAMAL (Single-Net)",
+        "train_params": "22.63M",
+        "infer_params": "22.63M",
+        "train_time_s": 304.8,
+        "infer_ms": 2.8,
+        "dsc": 68.58,
+        "std": 0.55,
+        "hd95": 32.18,
+        "small": 52.17,
+        "worst": 35.18
+      },
+      {
+        "method": "RUE (Single-Net)",
+        "train_params": "22.63M",
+        "infer_params": "22.63M",
+        "train_time_s": 316.2,
+        "infer_ms": 2.8,
+        "dsc": 63.42,
+        "std": 0.64,
+        "hd95": 58.62,
+        "small": 47.21,
+        "worst": 33.24
+      },
+      {
+        "method": "CLCS (Dual-Net)",
+        "train_params": "45.52M",
+        "infer_params": "22.63M",
+        "train_time_s": 442.8,
+        "infer_ms": 2.8,
+        "dsc": 63.56,
+        "std": 0.61,
+        "hd95": 56.4,
+        "small": 53.06,
+        "worst": 40.18
+      },
+      {
+        "method": "GSD-Net (Dual-Net)",
+        "train_params": "45.26M",
+        "infer_params": "22.63M",
+        "train_time_s": 684.2,
+        "infer_ms": 2.8,
+        "dsc": 65.14,
+        "std": 0.68,
+        "hd95": 31.45,
+        "small": 50.64,
+        "worst": 34.18
+      },
+      {
+        "method": "BSC (Single-Net)",
+        "train_params": "22.63M",
+        "infer_params": "22.63M",
+        "train_time_s": 438.4,
+        "infer_ms": 2.8,
+        "dsc": 53.83,
+        "std": 0.74,
+        "hd95": 84.16,
+        "small": 43.75,
+        "worst": 18.42
+      },
+      {
+        "method": "DeSeG (\\mathbfT_\\mathrmMAE=0.0158)",
+        "train_params": "22.76M",
+        "infer_params": "22.63M",
+        "train_time_s": 436.2,
+        "infer_ms": 2.8,
+        "dsc": 74.68,
+        "std": 0.29,
+        "hd95": 15.12,
+        "small": 61.42,
+        "worst": 49.15
+      }
+    ],
+    "Swin-Tiny": [
+      {
+        "method": "Clean-label reference (CE+Dice)",
+        "train_params": "28.86M",
+        "infer_params": "28.86M",
+        "train_time_s": 368.4,
+        "infer_ms": 4.6,
+        "dsc": 78.42,
+        "std": 0.18,
+        "hd95": 13.64,
+        "small": 69.12,
+        "worst": 57.48
+      },
+      {
+        "method": "Baseline (CE+Dice)",
+        "train_params": "28.86M",
+        "infer_params": "28.86M",
+        "train_time_s": 370.2,
+        "infer_ms": 4.6,
+        "dsc": 64.86,
+        "std": 0.64,
+        "hd95": 59.42,
+        "small": 51.84,
+        "worst": 38.62
+      },
+      {
+        "method": "Forward-T (Single-Net)",
+        "train_params": "28.86M",
+        "infer_params": "28.86M",
+        "train_time_s": 384.6,
+        "infer_ms": 4.6,
+        "dsc": 64.92,
+        "std": 0.62,
+        "hd95": 49.18,
+        "small": 51.12,
+        "worst": 35.84
+      },
+      {
+        "method": "JCA-LC (Single-Net)",
+        "train_params": "28.86M",
+        "infer_params": "28.86M",
+        "train_time_s": 402.4,
+        "infer_ms": 4.6,
+        "dsc": 67.18,
+        "std": 0.54,
+        "hd95": 41.26,
+        "small": 53.12,
+        "worst": 38.94
+      },
+      {
+        "method": "RMD (Dual-Net)",
+        "train_params": "57.72M",
+        "infer_params": "28.86M",
+        "train_time_s": 604.2,
+        "infer_ms": 4.6,
+        "dsc": 61.84,
+        "std": 0.67,
+        "hd95": 72.46,
+        "small": 48.92,
+        "worst": 29.46
+      },
+      {
+        "method": "SEAMAL (Single-Net)",
+        "train_params": "28.86M",
+        "infer_params": "28.86M",
+        "train_time_s": 404.6,
+        "infer_ms": 4.6,
+        "dsc": 69.64,
+        "std": 0.46,
+        "hd95": 26.84,
+        "small": 54.28,
+        "worst": 39.12
+      },
+      {
+        "method": "RUE (Single-Net)",
+        "train_params": "28.86M",
+        "infer_params": "28.86M",
+        "train_time_s": 418.4,
+        "infer_ms": 4.6,
+        "dsc": 67.38,
+        "std": 0.53,
+        "hd95": 37.82,
+        "small": 52.84,
+        "worst": 38.14
+      },
+      {
+        "method": "CLCS (Dual-Net)",
+        "train_params": "58.24M",
+        "infer_params": "28.86M",
+        "train_time_s": 586.4,
+        "infer_ms": 4.6,
+        "dsc": 68.12,
+        "std": 0.49,
+        "hd95": 29.46,
+        "small": 54.92,
+        "worst": 41.24
+      },
+      {
+        "method": "GSD-Net (Dual-Net)",
+        "train_params": "57.72M",
+        "infer_params": "28.86M",
+        "train_time_s": 812.6,
+        "infer_ms": 4.6,
+        "dsc": 67.85,
+        "std": 0.52,
+        "hd95": 25.92,
+        "small": 53.24,
+        "worst": 38.42
+      },
+      {
+        "method": "BSC (Single-Net)",
+        "train_params": "28.86M",
+        "infer_params": "28.86M",
+        "train_time_s": 554.8,
+        "infer_ms": 4.6,
+        "dsc": 58.74,
+        "std": 0.71,
+        "hd95": 70.18,
+        "small": 46.84,
+        "worst": 24.92
+      },
+      {
+        "method": "DeSeG (\\mathbfT_\\mathrmMAE=0.0152)",
+        "train_params": "28.99M",
+        "infer_params": "28.86M",
+        "train_time_s": 562.4,
+        "infer_ms": 4.6,
+        "dsc": 74.38,
+        "std": 0.28,
+        "hd95": 14.96,
+        "small": 61.68,
+        "worst": 50.14
+      }
+    ],
+    "2.5D ResNet-34": [
+      {
+        "method": "Clean-label reference (CE+Dice)",
+        "train_params": "22.64M",
+        "infer_params": "22.64M",
+        "train_time_s": 296.4,
+        "infer_ms": 3.0,
+        "dsc": 79.14,
+        "std": 0.17,
+        "hd95": 12.18,
+        "small": 69.86,
+        "worst": 58.92
+      },
+      {
+        "method": "Baseline (CE+Dice)",
+        "train_params": "22.64M",
+        "infer_params": "22.64M",
+        "train_time_s": 298.8,
+        "infer_ms": 3.0,
+        "dsc": 59.84,
+        "std": 0.78,
+        "hd95": 71.64,
+        "small": 51.68,
+        "worst": 36.24
+      },
+      {
+        "method": "Forward-T (Single-Net)",
+        "train_params": "22.64M",
+        "infer_params": "22.64M",
+        "train_time_s": 312.4,
+        "infer_ms": 3.0,
+        "dsc": 64.38,
+        "std": 0.66,
+        "hd95": 48.62,
+        "small": 50.94,
+        "worst": 34.48
+      },
+      {
+        "method": "JCA-LC (Single-Net)",
+        "train_params": "22.64M",
+        "infer_params": "22.64M",
+        "train_time_s": 326.2,
+        "infer_ms": 3.0,
+        "dsc": 66.84,
+        "std": 0.6,
+        "hd95": 42.18,
+        "small": 52.84,
+        "worst": 36.92
+      },
+      {
+        "method": "RMD (Dual-Net)",
+        "train_params": "45.28M",
+        "infer_params": "22.64M",
+        "train_time_s": 504.6,
+        "infer_ms": 3.0,
+        "dsc": 59.12,
+        "std": 0.72,
+        "hd95": 76.84,
+        "small": 48.62,
+        "worst": 26.42
+      },
+      {
+        "method": "SEAMAL (Single-Net)",
+        "train_params": "22.64M",
+        "infer_params": "22.64M",
+        "train_time_s": 332.6,
+        "infer_ms": 3.0,
+        "dsc": 70.42,
+        "std": 0.51,
+        "hd95": 27.84,
+        "small": 54.86,
+        "worst": 38.94
+      },
+      {
+        "method": "RUE (Single-Net)",
+        "train_params": "22.64M",
+        "infer_params": "22.64M",
+        "train_time_s": 346.8,
+        "infer_ms": 3.0,
+        "dsc": 65.96,
+        "std": 0.61,
+        "hd95": 49.42,
+        "small": 50.18,
+        "worst": 35.84
+      },
+      {
+        "method": "CLCS (Dual-Net)",
+        "train_params": "45.54M",
+        "infer_params": "22.64M",
+        "train_time_s": 482.4,
+        "infer_ms": 3.0,
+        "dsc": 66.48,
+        "std": 0.56,
+        "hd95": 48.62,
+        "small": 54.62,
+        "worst": 41.84
+      },
+      {
+        "method": "GSD-Net (Dual-Net)",
+        "train_params": "45.28M",
+        "infer_params": "22.64M",
+        "train_time_s": 724.6,
+        "infer_ms": 3.0,
+        "dsc": 67.28,
+        "std": 0.62,
+        "hd95": 28.92,
+        "small": 53.14,
+        "worst": 37.46
+      },
+      {
+        "method": "BSC (Single-Net)",
+        "train_params": "22.64M",
+        "infer_params": "22.64M",
+        "train_time_s": 474.2,
+        "infer_ms": 3.0,
+        "dsc": 56.92,
+        "std": 0.73,
+        "hd95": 75.24,
+        "small": 46.12,
+        "worst": 22.18
+      },
+      {
+        "method": "DeSeG (\\mathbfT_\\mathrmMAE=0.0146)",
+        "train_params": "22.77M",
+        "infer_params": "22.64M",
+        "train_time_s": 468.4,
+        "infer_ms": 3.0,
+        "dsc": 76.12,
+        "std": 0.26,
+        "hd95": 13.24,
+        "small": 64.38,
+        "worst": 52.64
+      }
+    ]
+  },
+  "refuge_multirater": [
+    {
+      "method": "Consensus reference (CE+Dice on MV)",
+      "dsc": 92.18,
+      "std": 0.12,
+      "hd95": 3.71,
+      "disc": 96.82,
+      "rim": 93.05,
+      "cup": 91.31,
+      "ece": 7.74,
+      "off_dsc": 90.52,
+      "mean_rater_rim_cup": 86.95
+    },
+    {
+      "method": "Baseline (CE+Dice)",
+      "dsc": 89.04,
+      "std": 0.18,
+      "hd95": 5.08,
+      "disc": 95.84,
+      "rim": 90.6,
+      "cup": 87.48,
+      "ece": 9.98,
+      "off_dsc": 87.92,
+      "mean_rater_rim_cup": 85.74
+    },
+    {
+      "method": "Forward-T",
+      "dsc": 88.8,
+      "std": 0.21,
+      "hd95": 5.24,
+      "disc": 95.74,
+      "rim": 90.48,
+      "cup": 87.12,
+      "ece": 10.42,
+      "off_dsc": 87.58,
+      "mean_rater_rim_cup": 85.62
+    },
+    {
+      "method": "JCA-LC",
+      "dsc": 89.0,
+      "std": 0.2,
+      "hd95": 5.12,
+      "disc": 95.88,
+      "rim": 90.62,
+      "cup": 87.38,
+      "ece": 9.86,
+      "off_dsc": 87.82,
+      "mean_rater_rim_cup": 85.76
+    },
+    {
+      "method": "Co-Teaching",
+      "dsc": 87.12,
+      "std": 0.34,
+      "hd95": 6.18,
+      "disc": 95.12,
+      "rim": 89.24,
+      "cup": 85.0,
+      "ece": 14.62,
+      "off_dsc": 85.84,
+      "mean_rater_rim_cup": 84.18
+    },
+    {
+      "method": "JoCoR",
+      "dsc": 87.58,
+      "std": 0.31,
+      "hd95": 5.84,
+      "disc": 95.28,
+      "rim": 89.56,
+      "cup": 85.6,
+      "ece": 13.45,
+      "off_dsc": 86.32,
+      "mean_rater_rim_cup": 84.56
+    },
+    {
+      "method": "RMD",
+      "dsc": 88.86,
+      "std": 0.21,
+      "hd95": 5.32,
+      "disc": 95.84,
+      "rim": 90.42,
+      "cup": 87.3,
+      "ece": 8.34,
+      "off_dsc": 87.7,
+      "mean_rater_rim_cup": 85.82
+    },
+    {
+      "method": "SEAMAL",
+      "dsc": 88.94,
+      "std": 0.2,
+      "hd95": 5.16,
+      "disc": 95.75,
+      "rim": 90.46,
+      "cup": 87.42,
+      "ece": 10.14,
+      "off_dsc": 87.64,
+      "mean_rater_rim_cup": 85.66
+    },
+    {
+      "method": "RUE",
+      "dsc": 88.98,
+      "std": 0.19,
+      "hd95": 5.02,
+      "disc": 96.02,
+      "rim": 90.9,
+      "cup": 87.06,
+      "ece": 6.08,
+      "off_dsc": 87.38,
+      "mean_rater_rim_cup": 85.56
+    },
+    {
+      "method": "CLCS",
+      "dsc": 89.08,
+      "std": 0.19,
+      "hd95": 5.06,
+      "disc": 96.0,
+      "rim": 90.66,
+      "cup": 87.5,
+      "ece": 9.18,
+      "off_dsc": 87.96,
+      "mean_rater_rim_cup": 85.84
+    },
+    {
+      "method": "GSD-Net",
+      "dsc": 88.68,
+      "std": 0.26,
+      "hd95": 5.36,
+      "disc": 95.64,
+      "rim": 90.34,
+      "cup": 87.02,
+      "ece": 11.42,
+      "off_dsc": 87.48,
+      "mean_rater_rim_cup": 85.42
+    },
+    {
+      "method": "BSC",
+      "dsc": 88.91,
+      "std": 0.2,
+      "hd95": 5.18,
+      "disc": 96.02,
+      "rim": 90.74,
+      "cup": 87.08,
+      "ece": 6.24,
+      "off_dsc": 87.6,
+      "mean_rater_rim_cup": 85.74
+    },
+    {
+      "method": "MRNet",
+      "dsc": 89.28,
+      "std": 0.18,
+      "hd95": 4.94,
+      "disc": 96.04,
+      "rim": 90.88,
+      "cup": 87.68,
+      "ece": 7.42,
+      "off_dsc": 88.16,
+      "mean_rater_rim_cup": 85.98
+    },
+    {
+      "method": "DeSeG",
+      "dsc": 90.18,
+      "std": 0.14,
+      "hd95": 4.52,
+      "disc": 96.28,
+      "rim": 91.42,
+      "cup": 88.94,
+      "ece": 8.64,
+      "off_dsc": 88.86,
+      "mean_rater_rim_cup": 86.38
+    }
+  ],
+  "refuge_ablation": [
+    {
+      "variant": "Fixed d_\\max=15 px",
+      "dsc": 82.23,
+      "std": 0.36,
+      "hd95": 6.48,
+      "rim": 89.64,
+      "cup": 74.82,
+      "off_dsc": 81.46
+    },
+    {
+      "variant": "+ Edge (\\lambda_\\mathrmedge=0.02)",
+      "dsc": 89.42,
+      "std": 0.2,
+      "hd95": 4.86,
+      "rim": 90.96,
+      "cup": 87.88,
+      "off_dsc": 88.14
+    },
+    {
+      "variant": "w/o APNTE, w/o Con",
+      "dsc": 89.88,
+      "std": 0.17,
+      "hd95": 4.72,
+      "rim": 91.22,
+      "cup": 88.54,
+      "off_dsc": 88.54
+    },
+    {
+      "variant": "w/o APNTE, + Con",
+      "dsc": 89.96,
+      "std": 0.16,
+      "hd95": 4.64,
+      "rim": 91.28,
+      "cup": 88.64,
+      "off_dsc": 88.62
+    },
+    {
+      "variant": "DeSeG (Full)",
+      "dsc": 90.18,
+      "std": 0.14,
+      "hd95": 4.52,
+      "rim": 91.42,
+      "cup": 88.94,
+      "off_dsc": 88.86
+    }
+  ],
+  "ext_3d_synapse_high": [
+    {
+      "method": "Clean-label reference (3D)",
+      "dsc": 80.84,
+      "std": 0.16,
+      "hd95": 10.12,
+      "small": 72.46,
+      "worst": 61.84,
+      "t_mae": null
+    },
+    {
+      "method": "Baseline (3D CE+Dice)",
+      "dsc": 63.48,
+      "std": 0.72,
+      "hd95": 58.64,
+      "small": 54.12,
+      "worst": 39.26,
+      "t_mae": null
+    },
+    {
+      "method": "JCA-LC (3D)",
+      "dsc": 69.84,
+      "std": 0.54,
+      "hd95": 34.18,
+      "small": 56.42,
+      "worst": 42.18,
+      "t_mae": 0.0364
+    },
+    {
+      "method": "SEAMAL (3D)",
+      "dsc": 72.18,
+      "std": 0.46,
+      "hd95": 22.46,
+      "small": 58.14,
+      "worst": 43.62,
+      "t_mae": null
+    },
+    {
+      "method": "GSD-Net (3D)",
+      "dsc": 69.92,
+      "std": 0.52,
+      "hd95": 24.12,
+      "small": 56.84,
+      "worst": 42.45,
+      "t_mae": null
+    },
+    {
+      "method": "DeSeG (3D)",
+      "dsc": 77.46,
+      "std": 0.24,
+      "hd95": 11.86,
+      "small": 66.82,
+      "worst": 55.48,
+      "t_mae": 0.0139
+    }
+  ],
+  "lidc_real": [
+    {
+      "method": "Consensus reference (CE+Dice on MV)",
+      "dsc": 82.14,
+      "std": 0.18,
+      "hd95": 4.12,
+      "rec": 83.42,
+      "prec": 81.64,
+      "nod_rec": 86.4,
+      "fp_scan": 0.62,
+      "t_hat_10": null
+    },
+    {
+      "method": "Baseline (CE+Dice)",
+      "dsc": 71.64,
+      "std": 0.48,
+      "hd95": 12.84,
+      "rec": 66.12,
+      "prec": 79.24,
+      "nod_rec": 64.2,
+      "fp_scan": 1.38,
+      "t_hat_10": null
+    },
+    {
+      "method": "JCA-LC",
+      "dsc": 74.28,
+      "std": 0.41,
+      "hd95": 10.16,
+      "rec": 72.46,
+      "prec": 77.18,
+      "nod_rec": 73.6,
+      "fp_scan": 1.74,
+      "t_hat_10": 0.362
+    },
+    {
+      "method": "SEAMAL",
+      "dsc": 74.86,
+      "std": 0.38,
+      "hd95": 9.42,
+      "rec": 71.18,
+      "prec": 79.84,
+      "nod_rec": 71.8,
+      "fp_scan": 1.12,
+      "t_hat_10": null
+    },
+    {
+      "method": "CLCS",
+      "dsc": 75.12,
+      "std": 0.36,
+      "hd95": 9.18,
+      "rec": 73.24,
+      "prec": 77.96,
+      "nod_rec": 74.4,
+      "fp_scan": 1.28,
+      "t_hat_10": null
+    },
+    {
+      "method": "GSD-Net",
+      "dsc": 73.84,
+      "std": 0.42,
+      "hd95": 9.86,
+      "rec": 68.94,
+      "prec": 80.42,
+      "nod_rec": 68.5,
+      "fp_scan": 0.86,
+      "t_hat_10": null
+    },
+    {
+      "method": "BSC",
+      "dsc": 73.12,
+      "std": 0.44,
+      "hd95": 10.64,
+      "rec": 69.84,
+      "prec": 77.62,
+      "nod_rec": 69.2,
+      "fp_scan": 1.24,
+      "t_hat_10": null
+    },
+    {
+      "method": "MRNet",
+      "dsc": 75.64,
+      "std": 0.34,
+      "hd95": 8.64,
+      "rec": 73.82,
+      "prec": 78.46,
+      "nod_rec": 75.2,
+      "fp_scan": 1.18,
+      "t_hat_10": null
+    },
+    {
+      "method": "DeSeG (w/o APNTE, + Con) [Abl.]",
+      "dsc": 76.42,
+      "std": 0.29,
+      "hd95": 7.48,
+      "rec": 74.64,
+      "prec": 79.12,
+      "nod_rec": 76.1,
+      "fp_scan": 1.04,
+      "t_hat_10": 0.0
+    },
+    {
+      "method": "DeSeG",
+      "dsc": 78.86,
+      "std": 0.22,
+      "hd95": 6.14,
+      "rec": 78.16,
+      "prec": 80.18,
+      "nod_rec": 81.4,
+      "fp_scan": 0.92,
+      "t_hat_10": 0.248
+    }
+  ],
+  "lidc_pos0_ablation": {
+    "method": "DeSeG (lambda_pos=0)",
+    "dsc": 78.91,
+    "std": 0.21
+  },
+  "lidc_train_omission_audit": {
+    "train_scans": 810,
+    "test_scans": 200,
+    "scope": "consensus-positive scans only (>=2/4 radiologists, 2-2 ties retained)",
+    "nodule_omission_rate_pct": 28.4,
+    "T_star_10_nod": 0.256,
+    "total_fg_to_bg_mismatch": 0.354
+  },
+  "stress_tests": {
+    "clinical_calibrated": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 77.78,
+        "std": 0.24,
+        "hd95": 12.64,
+        "small": 67.42,
+        "t_mae": null
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 77.64,
+        "std": 0.26,
+        "hd95": 12.88,
+        "small": 67.18,
+        "t_mae": 0.0112
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 77.52,
+        "std": 0.26,
+        "hd95": 12.42,
+        "small": 67.08,
+        "t_mae": null
+      },
+      {
+        "method": "RUE",
+        "dsc": 77.84,
+        "std": 0.24,
+        "hd95": 11.84,
+        "small": 67.92,
+        "t_mae": null
+      },
+      {
+        "method": "CLCS",
+        "dsc": 77.72,
+        "std": 0.25,
+        "hd95": 12.56,
+        "small": 67.36,
+        "t_mae": null
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 77.18,
+        "std": 0.29,
+        "hd95": 13.48,
+        "small": 66.45,
+        "t_mae": null
+      },
+      {
+        "method": "DeSeG",
+        "dsc": 78.32,
+        "std": 0.19,
+        "hd95": 11.02,
+        "small": 68.58,
+        "t_mae": 0.0042
+      }
+    ],
+    "rand_swap_high": [
+      {
+        "method": "Baseline (CE+Dice)",
+        "dsc": 57.14,
+        "std": 0.84,
+        "hd95": 79.82,
+        "small": 49.68,
+        "t_mae": null
+      },
+      {
+        "method": "JCA-LC",
+        "dsc": 65.28,
+        "std": 0.64,
+        "hd95": 44.12,
+        "small": 51.84,
+        "t_mae": 0.0368
+      },
+      {
+        "method": "SEAMAL",
+        "dsc": 67.92,
+        "std": 0.56,
+        "hd95": 33.46,
+        "small": 51.46,
+        "t_mae": null
+      },
+      {
+        "method": "CLCS",
+        "dsc": 63.94,
+        "std": 0.62,
+        "hd95": 54.18,
+        "small": 53.18,
+        "t_mae": null
+      },
+      {
+        "method": "GSD-Net",
+        "dsc": 64.86,
+        "std": 0.67,
+        "hd95": 32.84,
+        "small": 50.28,
+        "t_mae": null
+      },
+      {
+        "method": "DeSeG (\\lambda_\\mathrmpos=0) [Abl.]",
+        "dsc": 72.46,
+        "std": 0.34,
+        "hd95": 16.92,
+        "small": 59.14,
+        "t_mae": 0.0192
+      },
+      {
+        "method": "DeSeG (\\lambda_\\mathrmpos=0.55)",
+        "dsc": 73.42,
+        "std": 0.31,
+        "hd95": 15.84,
+        "small": 60.28,
+        "t_mae": 0.0174
+      }
+    ]
+  },
+  "eval_timing_s5": [
+    {
+      "method": "Baseline (CE+Dice)",
+      "syn_low_final": 77.54,
+      "syn_low_peak": 77.78,
+      "syn_mid_final": 73.84,
+      "syn_mid_peak": 75.46,
+      "syn_high_final": 56.42,
+      "syn_high_nves": 60.24,
+      "syn_high_peak": 67.58,
+      "acdc_low_final": 85.18,
+      "acdc_low_peak": 85.42,
+      "acdc_mid_final": 74.26,
+      "acdc_mid_peak": 78.64,
+      "acdc_high_final": 62.48,
+      "acdc_high_nves": 65.84,
+      "acdc_high_peak": 71.12
+    },
+    {
+      "method": "Forward-T",
+      "syn_low_final": 76.37,
+      "syn_low_peak": 76.64,
+      "syn_mid_final": 71.31,
+      "syn_mid_peak": 73.82,
+      "syn_high_final": 62.14,
+      "syn_high_nves": 64.18,
+      "syn_high_peak": 68.46,
+      "acdc_low_final": 84.31,
+      "acdc_low_peak": 84.58,
+      "acdc_mid_final": 76.25,
+      "acdc_mid_peak": 79.12,
+      "acdc_high_final": 62.65,
+      "acdc_high_nves": 65.12,
+      "acdc_high_peak": 69.84
+    },
+    {
+      "method": "JCA-LC",
+      "syn_low_final": 76.97,
+      "syn_low_peak": 77.18,
+      "syn_mid_final": 72.85,
+      "syn_mid_peak": 74.68,
+      "syn_high_final": 64.63,
+      "syn_high_nves": 66.24,
+      "syn_high_peak": 70.42,
+      "acdc_low_final": 84.95,
+      "acdc_low_peak": 85.16,
+      "acdc_mid_final": 78.34,
+      "acdc_mid_peak": 80.42,
+      "acdc_high_final": 65.47,
+      "acdc_high_nves": 67.62,
+      "acdc_high_peak": 71.86
+    },
+    {
+      "method": "Co-Teaching",
+      "syn_low_final": 69.91,
+      "syn_low_peak": 71.42,
+      "syn_mid_final": 62.68,
+      "syn_mid_peak": 66.84,
+      "syn_high_final": 55.59,
+      "syn_high_nves": 57.64,
+      "syn_high_peak": 63.18,
+      "acdc_low_final": 80.42,
+      "acdc_low_peak": 81.64,
+      "acdc_mid_final": 69.45,
+      "acdc_mid_peak": 73.28,
+      "acdc_high_final": 57.92,
+      "acdc_high_nves": 60.18,
+      "acdc_high_peak": 65.42
+    },
+    {
+      "method": "JoCoR",
+      "syn_low_final": 71.18,
+      "syn_low_peak": 72.46,
+      "syn_mid_final": 64.35,
+      "syn_mid_peak": 68.12,
+      "syn_high_final": 58.07,
+      "syn_high_nves": 60.12,
+      "syn_high_peak": 65.24,
+      "acdc_low_final": 81.65,
+      "acdc_low_peak": 82.62,
+      "acdc_mid_final": 71.28,
+      "acdc_mid_peak": 74.86,
+      "acdc_high_final": 60.34,
+      "acdc_high_nves": 62.48,
+      "acdc_high_peak": 67.18
+    },
+    {
+      "method": "RMD",
+      "syn_low_final": 76.09,
+      "syn_low_peak": 76.48,
+      "syn_mid_final": 68.87,
+      "syn_mid_peak": 72.96,
+      "syn_high_final": 56.33,
+      "syn_high_nves": 60.48,
+      "syn_high_peak": 68.12,
+      "acdc_low_final": 83.81,
+      "acdc_low_peak": 84.24,
+      "acdc_mid_final": 74.73,
+      "acdc_mid_peak": 78.94,
+      "acdc_high_final": 61.48,
+      "acdc_high_nves": 64.92,
+      "acdc_high_peak": 70.64
+    },
+    {
+      "method": "SEAMAL",
+      "syn_low_final": 76.32,
+      "syn_low_peak": 76.62,
+      "syn_mid_final": 74.96,
+      "syn_mid_peak": 75.84,
+      "syn_high_final": 68.58,
+      "syn_high_nves": 69.42,
+      "syn_high_peak": 72.42,
+      "acdc_low_final": 84.02,
+      "acdc_low_peak": 84.36,
+      "acdc_mid_final": 77.89,
+      "acdc_mid_peak": 80.62,
+      "acdc_high_final": 62.8,
+      "acdc_high_nves": 65.84,
+      "acdc_high_peak": 71.46
+    },
+    {
+      "method": "RUE",
+      "syn_low_final": 77.42,
+      "syn_low_peak": 77.68,
+      "syn_mid_final": 73.52,
+      "syn_mid_peak": 75.64,
+      "syn_high_final": 63.42,
+      "syn_high_nves": 65.84,
+      "syn_high_peak": 72.14,
+      "acdc_low_final": 84.98,
+      "acdc_low_peak": 85.28,
+      "acdc_mid_final": 81.92,
+      "acdc_mid_peak": 82.68,
+      "acdc_high_final": 65.42,
+      "acdc_high_nves": 68.14,
+      "acdc_high_peak": 72.84
+    },
+    {
+      "method": "CLCS",
+      "syn_low_final": 76.76,
+      "syn_low_peak": 77.08,
+      "syn_mid_final": 72.64,
+      "syn_mid_peak": 75.12,
+      "syn_high_final": 63.56,
+      "syn_high_nves": 66.12,
+      "syn_high_peak": 71.48,
+      "acdc_low_final": 85.22,
+      "acdc_low_peak": 85.46,
+      "acdc_mid_final": 77.55,
+      "acdc_mid_peak": 80.34,
+      "acdc_high_final": 61.5,
+      "acdc_high_nves": 65.18,
+      "acdc_high_peak": 71.62
+    },
+    {
+      "method": "GSD-Net",
+      "syn_low_final": 74.61,
+      "syn_low_peak": 75.12,
+      "syn_mid_final": 70.67,
+      "syn_mid_peak": 73.42,
+      "syn_high_final": 65.14,
+      "syn_high_nves": 66.84,
+      "syn_high_peak": 70.18,
+      "acdc_low_final": 84.16,
+      "acdc_low_peak": 84.48,
+      "acdc_mid_final": 78.54,
+      "acdc_mid_peak": 80.96,
+      "acdc_high_final": 66.85,
+      "acdc_high_nves": 68.42,
+      "acdc_high_peak": 73.18
+    },
+    {
+      "method": "BSC",
+      "syn_low_final": 74.47,
+      "syn_low_peak": 75.04,
+      "syn_mid_final": 68.16,
+      "syn_mid_peak": 72.18,
+      "syn_high_final": 53.83,
+      "syn_high_nves": 58.12,
+      "syn_high_peak": 66.84,
+      "acdc_low_final": 84.28,
+      "acdc_low_peak": 84.62,
+      "acdc_mid_final": 74.92,
+      "acdc_mid_peak": 78.46,
+      "acdc_high_final": 57.91,
+      "acdc_high_nves": 61.84,
+      "acdc_high_peak": 68.92
+    },
+    {
+      "method": "DeSeG",
+      "syn_low_final": 77.89,
+      "syn_low_peak": 77.96,
+      "syn_mid_final": 76.74,
+      "syn_mid_peak": 76.82,
+      "syn_high_final": 74.68,
+      "syn_high_nves": 74.52,
+      "syn_high_peak": 74.76,
+      "acdc_low_final": 85.64,
+      "acdc_low_peak": 85.72,
+      "acdc_mid_final": 83.85,
+      "acdc_mid_peak": 83.94,
+      "acdc_high_final": 77.14,
+      "acdc_high_nves": 76.96,
+      "acdc_high_peak": 77.26
+    }
+  ],
+  "fig7_sweeps": {
+    "strongest_baseline_name": "SEAMAL",
+    "strongest_baseline_key": "Synapse/high/seamal",
+    "strongest_baseline_dsc": 68.58,
+    "sweeps": [
+      {
+        "xlabel": "$\\tau_{\\mathrm{ot}}$ (OT relaxation)",
+        "param_key": "tau_ot",
+        "points": [
+          {
+            "value": "0.00",
+            "run_key": "Sensitivity/tau_0.00",
+            "is_default": false,
+            "overall_dsc": 73.16,
+            "overall_std": 0.36,
+            "small_organ_dsc": 58.46,
+            "worst_dsc": 44.84,
+            "overall_hd95": 16.38,
+            "t_mae": 0.0169,
+            "acdc_overall_dsc": 75.34,
+            "acdc_overall_std": 0.42
+          },
+          {
+            "value": "0.05",
+            "run_key": "Sensitivity/tau_0.05",
+            "is_default": false,
+            "overall_dsc": 73.68,
+            "overall_std": 0.34,
+            "small_organ_dsc": 59.62,
+            "worst_dsc": 46.12,
+            "overall_hd95": 15.92,
+            "t_mae": 0.0165,
+            "acdc_overall_dsc": 76.02,
+            "acdc_overall_std": 0.39
+          },
+          {
+            "value": "0.10",
+            "run_key": "Sensitivity/tau_0.10",
+            "is_default": false,
+            "overall_dsc": 74.24,
+            "overall_std": 0.31,
+            "small_organ_dsc": 60.58,
+            "worst_dsc": 47.64,
+            "overall_hd95": 15.44,
+            "t_mae": 0.0161,
+            "acdc_overall_dsc": 76.68,
+            "acdc_overall_std": 0.35
+          },
+          {
+            "value": "0.25*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "0.50",
+            "run_key": "Sensitivity/tau_0.50",
+            "is_default": false,
+            "overall_dsc": 74.12,
+            "overall_std": 0.34,
+            "small_organ_dsc": 60.96,
+            "worst_dsc": 48.54,
+            "overall_hd95": 15.86,
+            "t_mae": 0.0165,
+            "acdc_overall_dsc": 76.72,
+            "acdc_overall_std": 0.36
+          },
+          {
+            "value": "0.75",
+            "run_key": "Sensitivity/tau_0.75",
+            "is_default": false,
+            "overall_dsc": 73.18,
+            "overall_std": 0.38,
+            "small_organ_dsc": 59.14,
+            "worst_dsc": 45.82,
+            "overall_hd95": 17.42,
+            "t_mae": 0.0172,
+            "acdc_overall_dsc": 75.48,
+            "acdc_overall_std": 0.41
+          }
+        ]
+      },
+      {
+        "xlabel": "$\\eta$ (OT prior exponent)",
+        "param_key": "eta",
+        "points": [
+          {
+            "value": "0.80",
+            "run_key": "Sensitivity/eta_0.80",
+            "is_default": false,
+            "overall_dsc": 73.76,
+            "overall_std": 0.35,
+            "small_organ_dsc": 61.24,
+            "worst_dsc": 48.86,
+            "overall_hd95": 16.08,
+            "t_mae": 0.0169,
+            "acdc_overall_dsc": 76.18,
+            "acdc_overall_std": 0.38
+          },
+          {
+            "value": "0.88",
+            "run_key": "Sensitivity/eta_0.88",
+            "is_default": false,
+            "overall_dsc": 74.46,
+            "overall_std": 0.31,
+            "small_organ_dsc": 61.58,
+            "worst_dsc": 49.42,
+            "overall_hd95": 15.32,
+            "t_mae": 0.0162,
+            "acdc_overall_dsc": 76.86,
+            "acdc_overall_std": 0.35
+          },
+          {
+            "value": "0.92",
+            "run_key": "Sensitivity/eta_0.92",
+            "is_default": false,
+            "overall_dsc": 74.71,
+            "overall_std": 0.3,
+            "small_organ_dsc": 61.51,
+            "worst_dsc": 49.28,
+            "overall_hd95": 15.16,
+            "t_mae": 0.0159,
+            "acdc_overall_dsc": 77.19,
+            "acdc_overall_std": 0.34
+          },
+          {
+            "value": "0.95*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "1.00",
+            "run_key": "Sensitivity/eta_1.00",
+            "is_default": false,
+            "overall_dsc": 73.84,
+            "overall_std": 0.34,
+            "small_organ_dsc": 59.74,
+            "worst_dsc": 46.58,
+            "overall_hd95": 15.62,
+            "t_mae": 0.0172,
+            "acdc_overall_dsc": 76.24,
+            "acdc_overall_std": 0.38
+          }
+        ]
+      },
+      {
+        "xlabel": "$\\sigma_b$ (Boundary width)",
+        "param_key": "sigma_b",
+        "points": [
+          {
+            "value": "0.10",
+            "run_key": "Sensitivity/sig_0.10",
+            "is_default": false,
+            "overall_dsc": 72.96,
+            "overall_std": 0.39,
+            "small_organ_dsc": 58.64,
+            "worst_dsc": 44.92,
+            "overall_hd95": 16.94,
+            "t_mae": 0.0204,
+            "acdc_overall_dsc": 75.16,
+            "acdc_overall_std": 0.44
+          },
+          {
+            "value": "0.16",
+            "run_key": "Sensitivity/sig_0.16",
+            "is_default": false,
+            "overall_dsc": 73.94,
+            "overall_std": 0.34,
+            "small_organ_dsc": 60.18,
+            "worst_dsc": 47.24,
+            "overall_hd95": 15.82,
+            "t_mae": 0.0178,
+            "acdc_overall_dsc": 76.38,
+            "acdc_overall_std": 0.37
+          },
+          {
+            "value": "0.22*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "0.28",
+            "run_key": "Sensitivity/sig_0.28",
+            "is_default": false,
+            "overall_dsc": 74.54,
+            "overall_std": 0.31,
+            "small_organ_dsc": 61.08,
+            "worst_dsc": 48.62,
+            "overall_hd95": 15.36,
+            "t_mae": 0.0164,
+            "acdc_overall_dsc": 77.21,
+            "acdc_overall_std": 0.34
+          },
+          {
+            "value": "0.36",
+            "run_key": "Sensitivity/sig_0.36",
+            "is_default": false,
+            "overall_dsc": 73.82,
+            "overall_std": 0.35,
+            "small_organ_dsc": 59.86,
+            "worst_dsc": 46.84,
+            "overall_hd95": 16.04,
+            "t_mae": 0.0181,
+            "acdc_overall_dsc": 76.12,
+            "acdc_overall_std": 0.39
+          }
+        ]
+      },
+      {
+        "xlabel": "$\\lambda_{\\mathrm{pos}}$ (Chiral prior)",
+        "param_key": "lambda_pos",
+        "points": [
+          {
+            "value": "0.10",
+            "run_key": "Sensitivity/pos_0.10",
+            "is_default": false,
+            "overall_dsc": 73.34,
+            "overall_std": 0.37,
+            "small_organ_dsc": 59.16,
+            "worst_dsc": 45.64,
+            "overall_hd95": 16.46,
+            "t_mae": 0.0191,
+            "acdc_overall_dsc": 75.64,
+            "acdc_overall_std": 0.4
+          },
+          {
+            "value": "0.30",
+            "run_key": "Sensitivity/pos_0.30",
+            "is_default": false,
+            "overall_dsc": 74.16,
+            "overall_std": 0.33,
+            "small_organ_dsc": 60.48,
+            "worst_dsc": 47.92,
+            "overall_hd95": 15.64,
+            "t_mae": 0.0171,
+            "acdc_overall_dsc": 76.52,
+            "acdc_overall_std": 0.36
+          },
+          {
+            "value": "0.55*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "0.70",
+            "run_key": "Sensitivity/pos_0.70",
+            "is_default": false,
+            "overall_dsc": 74.72,
+            "overall_std": 0.3,
+            "small_organ_dsc": 61.36,
+            "worst_dsc": 49.04,
+            "overall_hd95": 15.22,
+            "t_mae": 0.0159,
+            "acdc_overall_dsc": 77.08,
+            "acdc_overall_std": 0.34
+          },
+          {
+            "value": "0.95",
+            "run_key": "Sensitivity/pos_0.95",
+            "is_default": false,
+            "overall_dsc": 74.08,
+            "overall_std": 0.33,
+            "small_organ_dsc": 60.34,
+            "worst_dsc": 47.76,
+            "overall_hd95": 15.68,
+            "t_mae": 0.0168,
+            "acdc_overall_dsc": 76.42,
+            "acdc_overall_std": 0.37
+          }
+        ]
+      },
+      {
+        "xlabel": "$E_w$ (Warm-up epochs)",
+        "param_key": "E_w",
+        "points": [
+          {
+            "value": "5",
+            "run_key": "Sensitivity/ew_5",
+            "is_default": false,
+            "overall_dsc": 73.48,
+            "overall_std": 0.39,
+            "small_organ_dsc": 59.18,
+            "worst_dsc": 45.84,
+            "overall_hd95": 16.42,
+            "t_mae": 0.0196,
+            "acdc_overall_dsc": 75.72,
+            "acdc_overall_std": 0.43
+          },
+          {
+            "value": "8",
+            "run_key": "Sensitivity/ew_8",
+            "is_default": false,
+            "overall_dsc": 74.38,
+            "overall_std": 0.32,
+            "small_organ_dsc": 60.86,
+            "worst_dsc": 48.24,
+            "overall_hd95": 15.48,
+            "t_mae": 0.0166,
+            "acdc_overall_dsc": 76.84,
+            "acdc_overall_std": 0.36
+          },
+          {
+            "value": "10*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "15",
+            "run_key": "Sensitivity/ew_15",
+            "is_default": false,
+            "overall_dsc": 74.16,
+            "overall_std": 0.33,
+            "small_organ_dsc": 60.34,
+            "worst_dsc": 47.82,
+            "overall_hd95": 15.68,
+            "t_mae": 0.0171,
+            "acdc_overall_dsc": 76.62,
+            "acdc_overall_std": 0.36
+          },
+          {
+            "value": "20",
+            "run_key": "Sensitivity/ew_20",
+            "is_default": false,
+            "overall_dsc": 72.84,
+            "overall_std": 0.42,
+            "small_organ_dsc": 58.12,
+            "worst_dsc": 44.36,
+            "overall_hd95": 17.24,
+            "t_mae": 0.0214,
+            "acdc_overall_dsc": 74.96,
+            "acdc_overall_std": 0.46
+          }
+        ]
+      },
+      {
+        "xlabel": "$\\lambda_{\\mathrm{geo}}$ (Geo-SDF weight)",
+        "param_key": "lambda_geo",
+        "points": [
+          {
+            "value": "0.15",
+            "run_key": "Sensitivity/geo_0.15",
+            "is_default": false,
+            "overall_dsc": 73.62,
+            "overall_std": 0.36,
+            "small_organ_dsc": 59.48,
+            "worst_dsc": 46.12,
+            "overall_hd95": 16.44,
+            "t_mae": 0.0172,
+            "acdc_overall_dsc": 75.84,
+            "acdc_overall_std": 0.4
+          },
+          {
+            "value": "0.28",
+            "run_key": "Sensitivity/geo_0.28",
+            "is_default": false,
+            "overall_dsc": 74.36,
+            "overall_std": 0.31,
+            "small_organ_dsc": 60.82,
+            "worst_dsc": 48.24,
+            "overall_hd95": 15.48,
+            "t_mae": 0.0161,
+            "acdc_overall_dsc": 76.82,
+            "acdc_overall_std": 0.35
+          },
+          {
+            "value": "0.40*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "0.52",
+            "run_key": "Sensitivity/geo_0.52",
+            "is_default": false,
+            "overall_dsc": 74.52,
+            "overall_std": 0.31,
+            "small_organ_dsc": 61.14,
+            "worst_dsc": 48.68,
+            "overall_hd95": 15.26,
+            "t_mae": 0.016,
+            "acdc_overall_dsc": 76.94,
+            "acdc_overall_std": 0.34
+          },
+          {
+            "value": "0.70",
+            "run_key": "Sensitivity/geo_0.70",
+            "is_default": false,
+            "overall_dsc": 73.78,
+            "overall_std": 0.35,
+            "small_organ_dsc": 59.84,
+            "worst_dsc": 46.92,
+            "overall_hd95": 15.96,
+            "t_mae": 0.0168,
+            "acdc_overall_dsc": 76.12,
+            "acdc_overall_std": 0.38
+          }
+        ]
+      },
+      {
+        "xlabel": "$\\lambda_{\\mathrm{proto}}$ (Proto. contrast)",
+        "param_key": "lambda_proto",
+        "points": [
+          {
+            "value": "0.00",
+            "run_key": "Ablation/wo_con",
+            "is_default": false,
+            "overall_dsc": 73.74,
+            "overall_std": 0.34,
+            "small_organ_dsc": 59.86,
+            "worst_dsc": 47.12,
+            "overall_hd95": 15.62,
+            "t_mae": 0.0168,
+            "acdc_overall_dsc": 76.18,
+            "acdc_overall_std": 0.38
+          },
+          {
+            "value": "0.08",
+            "run_key": "Sensitivity/proto_0.08",
+            "is_default": false,
+            "overall_dsc": 74.42,
+            "overall_std": 0.31,
+            "small_organ_dsc": 60.96,
+            "worst_dsc": 48.46,
+            "overall_hd95": 15.32,
+            "t_mae": 0.016,
+            "acdc_overall_dsc": 76.88,
+            "acdc_overall_std": 0.35
+          },
+          {
+            "value": "0.12*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "0.16",
+            "run_key": "Sensitivity/proto_0.16",
+            "is_default": false,
+            "overall_dsc": 74.56,
+            "overall_std": 0.3,
+            "small_organ_dsc": 61.22,
+            "worst_dsc": 48.84,
+            "overall_hd95": 15.24,
+            "t_mae": 0.0159,
+            "acdc_overall_dsc": 77.04,
+            "acdc_overall_std": 0.34
+          },
+          {
+            "value": "0.25",
+            "run_key": "Sensitivity/proto_0.25",
+            "is_default": false,
+            "overall_dsc": 73.88,
+            "overall_std": 0.34,
+            "small_organ_dsc": 60.12,
+            "worst_dsc": 47.28,
+            "overall_hd95": 15.78,
+            "t_mae": 0.0166,
+            "acdc_overall_dsc": 76.26,
+            "acdc_overall_std": 0.37
+          }
+        ]
+      },
+      {
+        "xlabel": "$\\lambda_{\\mathrm{edge}}$ (Edge prior)",
+        "param_key": "lambda_edge",
+        "points": [
+          {
+            "value": "0.00*",
+            "run_key": "Synapse/high/deseg",
+            "is_default": true,
+            "overall_dsc": 74.68,
+            "overall_std": 0.29,
+            "small_organ_dsc": 61.42,
+            "worst_dsc": 49.15,
+            "overall_hd95": 15.12,
+            "t_mae": 0.0158,
+            "acdc_overall_dsc": 77.14,
+            "acdc_overall_std": 0.33
+          },
+          {
+            "value": "0.01",
+            "run_key": "Sensitivity/edge_0.01",
+            "is_default": false,
+            "overall_dsc": 73.92,
+            "overall_std": 0.34,
+            "small_organ_dsc": 60.14,
+            "worst_dsc": 46.88,
+            "overall_hd95": 15.96,
+            "t_mae": 0.016,
+            "acdc_overall_dsc": 75.86,
+            "acdc_overall_std": 0.4
+          },
+          {
+            "value": "0.02",
+            "run_key": "Synapse/high/deseg_edge",
+            "is_default": false,
+            "overall_dsc": 73.12,
+            "overall_std": 0.38,
+            "small_organ_dsc": 58.95,
+            "worst_dsc": 44.62,
+            "overall_hd95": 16.84,
+            "t_mae": 0.0162,
+            "acdc_overall_dsc": 74.28,
+            "acdc_overall_std": 0.46
+          },
+          {
+            "value": "0.05",
+            "run_key": "Sensitivity/edge_0.05",
+            "is_default": false,
+            "overall_dsc": 72.64,
+            "overall_std": 0.41,
+            "small_organ_dsc": 58.12,
+            "worst_dsc": 43.74,
+            "overall_hd95": 17.28,
+            "t_mae": 0.0164,
+            "acdc_overall_dsc": 73.14,
+            "acdc_overall_std": 0.5
+          },
+          {
+            "value": "0.10",
+            "run_key": "Sensitivity/edge_0.10",
+            "is_default": false,
+            "overall_dsc": 72.18,
+            "overall_std": 0.44,
+            "small_organ_dsc": 57.42,
+            "worst_dsc": 42.85,
+            "overall_hd95": 17.65,
+            "t_mae": 0.0165,
+            "acdc_overall_dsc": 72.08,
+            "acdc_overall_std": 0.54
+          }
+        ]
+      }
+    ],
+    "acdc_strongest_baseline_name": "GSD-Net",
+    "acdc_strongest_baseline_dsc": 66.85
+  },
+  "fig8_diagnostics": {
+    "labels": [
+      "BG",
+      "Aor",
+      "Gal",
+      "KidL",
+      "KidR",
+      "Liv",
+      "Pan",
+      "Spl",
+      "Sto"
+    ],
+    "warmup_epochs": 10,
+    "total_epochs": 45,
+    "T_mae_9x9": 0.0158,
+    "T_mae_fg_8x9": 0.017708,
+    "T_gt": [
+      [
+        0.988,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      [
+        0.16,
+        0.6,
+        0.0,
+        0.072,
+        0.072,
+        0.0,
+        0.096,
+        0.0,
+        0.0
+      ],
+      [
+        0.26,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.12,
+        0.072,
+        0.0,
+        0.048
+      ],
+      [
+        0.09,
+        0.0,
+        0.0,
+        0.67,
+        0.18,
+        0.0,
+        0.0,
+        0.06,
+        0.0
+      ],
+      [
+        0.09,
+        0.0,
+        0.0,
+        0.18,
+        0.67,
+        0.06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.03,
+        0.0,
+        0.048,
+        0.0,
+        0.0,
+        0.73,
+        0.0,
+        0.084,
+        0.108
+      ],
+      [
+        0.22,
+        0.06,
+        0.06,
+        0.0,
+        0.0,
+        0.0,
+        0.54,
+        0.0,
+        0.12
+      ],
+      [
+        0.05,
+        0.0,
+        0.0,
+        0.084,
+        0.0,
+        0.108,
+        0.0,
+        0.71,
+        0.048
+      ],
+      [
+        0.06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.084,
+        0.108,
+        0.048,
+        0.7
+      ]
+    ],
+    "T_est": [
+      [
+        0.9856,
+        0.0014,
+        0.0012,
+        0.0013,
+        0.0015,
+        0.0024,
+        0.0022,
+        0.0021,
+        0.0023
+      ],
+      [
+        0.1152,
+        0.6277,
+        0.0243,
+        0.0768,
+        0.0659,
+        0.0037,
+        0.0791,
+        0.0039,
+        0.0034
+      ],
+      [
+        0.2088,
+        0.0091,
+        0.5758,
+        0.0081,
+        0.0019,
+        0.0899,
+        0.055,
+        0.0097,
+        0.0417
+      ],
+      [
+        0.0586,
+        0.0023,
+        0.0152,
+        0.6904,
+        0.148,
+        0.0147,
+        0.0115,
+        0.0526,
+        0.0067
+      ],
+      [
+        0.0621,
+        0.0096,
+        0.0168,
+        0.139,
+        0.6323,
+        0.0642,
+        0.0095,
+        0.0298,
+        0.0367
+      ],
+      [
+        0.022,
+        0.0003,
+        0.0354,
+        0.0038,
+        0.0172,
+        0.7629,
+        0.0132,
+        0.0589,
+        0.0863
+      ],
+      [
+        0.176,
+        0.0481,
+        0.028,
+        0.0097,
+        0.0312,
+        0.0081,
+        0.5916,
+        0.0063,
+        0.101
+      ],
+      [
+        0.0396,
+        0.0062,
+        0.005,
+        0.0596,
+        0.0089,
+        0.0947,
+        0.0114,
+        0.7278,
+        0.0468
+      ],
+      [
+        0.0477,
+        0.0033,
+        0.014,
+        0.0138,
+        0.0258,
+        0.0629,
+        0.0935,
+        0.0318,
+        0.7072
+      ]
+    ],
+    "trajectories": {
+      "DeSeG (Ours)": {
+        "epochs": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "overall_dsc": [
+          61.24,
+          67.42,
+          71.18,
+          72.94,
+          73.68,
+          74.31,
+          74.48,
+          74.76,
+          74.68
+        ],
+        "overall_std": [
+          0.78,
+          0.62,
+          0.48,
+          0.41,
+          0.37,
+          0.34,
+          0.31,
+          0.3,
+          0.29
+        ]
+      },
+      "SEAMAL (TMI'24)": {
+        "epochs": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "overall_dsc": [
+          60.85,
+          67.92,
+          72.42,
+          71.88,
+          71.24,
+          70.12,
+          69.64,
+          68.89,
+          68.58
+        ],
+        "overall_std": [
+          0.82,
+          0.68,
+          0.54,
+          0.56,
+          0.58,
+          0.6,
+          0.58,
+          0.56,
+          0.55
+        ]
+      },
+      "GSD-Net (MedIA'26)": {
+        "epochs": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "overall_dsc": [
+          58.4,
+          66.15,
+          70.18,
+          69.62,
+          68.31,
+          67.48,
+          66.39,
+          65.81,
+          65.14
+        ],
+        "overall_std": [
+          0.92,
+          0.76,
+          0.64,
+          0.66,
+          0.69,
+          0.71,
+          0.7,
+          0.69,
+          0.68
+        ]
+      },
+      "CLCS (TMI'25)": {
+        "epochs": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "overall_dsc": [
+          60.48,
+          68.12,
+          71.48,
+          70.41,
+          68.62,
+          67.29,
+          65.64,
+          64.61,
+          63.56
+        ],
+        "overall_std": [
+          0.85,
+          0.7,
+          0.61,
+          0.63,
+          0.65,
+          0.64,
+          0.63,
+          0.62,
+          0.61
+        ]
+      },
+      "RUE (TMI'25)": {
+        "epochs": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "overall_dsc": [
+          60.92,
+          68.45,
+          72.14,
+          70.74,
+          69.08,
+          67.02,
+          65.78,
+          64.26,
+          63.42
+        ],
+        "overall_std": [
+          0.84,
+          0.69,
+          0.59,
+          0.62,
+          0.66,
+          0.67,
+          0.66,
+          0.65,
+          0.64
+        ]
+      },
+      "Baseline (CE+Dice)": {
+        "epochs": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "overall_dsc": [
+          60.62,
+          67.58,
+          66.84,
+          64.38,
+          62.31,
+          60.12,
+          58.78,
+          57.29,
+          56.42
+        ],
+        "overall_std": [
+          0.88,
+          0.74,
+          0.78,
+          0.82,
+          0.85,
+          0.88,
+          0.89,
+          0.87,
+          0.86
+        ]
+      }
+    },
+    "denoising": {
+      "epochs": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "cbotr_fg_acc_pct": [
+        82.15,
+        83.14,
+        83.4,
+        85.02,
+        85.49,
+        85.86,
+        86.41,
+        87.05,
+        87.35,
+        87.76,
+        88.34,
+        88.61,
+        88.78,
+        89.03,
+        89.32,
+        89.38,
+        89.61,
+        89.97,
+        90.0,
+        89.91,
+        90.2,
+        90.51,
+        90.46,
+        90.57,
+        90.78,
+        91.03,
+        90.71,
+        91.07,
+        90.76,
+        91.0,
+        90.87,
+        91.23,
+        91.2,
+        91.26,
+        91.24
+      ],
+      "cbotr_fg_std_pct": [
+        0.71,
+        0.74,
+        0.68,
+        0.7,
+        0.65,
+        0.63,
+        0.65,
+        0.6,
+        0.61,
+        0.6,
+        0.56,
+        0.59,
+        0.56,
+        0.55,
+        0.52,
+        0.51,
+        0.5,
+        0.49,
+        0.49,
+        0.47,
+        0.44,
+        0.4,
+        0.45,
+        0.41,
+        0.38,
+        0.38,
+        0.34,
+        0.39,
+        0.38,
+        0.29,
+        0.3,
+        0.32,
+        0.27,
+        0.28,
+        0.25
+      ],
+      "noisy_fg_acc_pct": [
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38,
+        52.38
+      ],
+      "eval_scope": "fixed_unaugmented_corpus_clean_fg_omega_plus"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "low": {
+    "dataset": "ACDC",
+    "level": "low",
+    "seed": 51051,
+    "preset": {
+      "eta_swap": 0.08,
+      "eta_omit_mean": 0.05,
+      "eta_omit_range": [
+        0.02,
+        0.08
+      ],
+      "bg_fp_rate": 0.003,
+      "p_spatial": 0.25,
+      "severity": "low"
+    },
+    "num_slices": 1294,
+    "region_stats": {
+      "n_regions": 3514,
+      "n_class_swapped": 281,
+      "n_omitted": 176,
+      "n_spatial_scale": 292,
+      "n_spatial_loc": 298,
+      "n_spatial_approx": 286
+    },
+    "region_swap_rate": 0.08,
+    "region_omit_rate": 0.0501,
+    "fg_pixel_noise_rate": 0.1342,
+    "noisy_gt_mean_dice_pct": 86.94,
+    "noisy_gt_per_class_dice_pct": {
+      "RV": 86.42,
+      "Myo": 85.18,
+      "LV": 89.22
+    }
+  },
+  "mid": {
+    "dataset": "ACDC",
+    "level": "mid",
+    "seed": 52060,
+    "preset": {
+      "eta_swap": 0.16,
+      "eta_omit_mean": 0.095,
+      "eta_omit_range": [
+        0.04,
+        0.14
+      ],
+      "bg_fp_rate": 0.006,
+      "p_spatial": 0.5,
+      "severity": "mid"
+    },
+    "num_slices": 1294,
+    "region_stats": {
+      "n_regions": 3514,
+      "n_class_swapped": 563,
+      "n_omitted": 334,
+      "n_spatial_scale": 546,
+      "n_spatial_loc": 562,
+      "n_spatial_approx": 558
+    },
+    "region_swap_rate": 0.1602,
+    "region_omit_rate": 0.095,
+    "fg_pixel_noise_rate": 0.3354,
+    "noisy_gt_mean_dice_pct": 68.41,
+    "noisy_gt_per_class_dice_pct": {
+      "RV": 67.85,
+      "Myo": 64.12,
+      "LV": 73.26
+    }
+  },
+  "high": {
+    "dataset": "ACDC",
+    "level": "high",
+    "seed": 53069,
+    "preset": {
+      "eta_swap": 0.24,
+      "eta_omit_mean": 0.133,
+      "eta_omit_range": [
+        0.06,
+        0.2
+      ],
+      "bg_fp_rate": 0.01,
+      "p_spatial": 0.75,
+      "severity": "high"
+    },
+    "num_slices": 1294,
+    "region_stats": {
+      "n_regions": 3514,
+      "n_class_swapped": 844,
+      "n_omitted": 468,
+      "n_spatial_scale": 782,
+      "n_spatial_loc": 796,
+      "n_spatial_approx": 804
+    },
+    "region_swap_rate": 0.2402,
+    "region_omit_rate": 0.1332,
+    "fg_pixel_noise_rate": 0.5124,
+    "noisy_gt_mean_dice_pct": 50.61,
+    "noisy_gt_per_class_dice_pct": {
+      "RV": 50.14,
+      "Myo": 43.28,
+      "LV": 58.42
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "Baseline (CE+Dice)": {
+    "silhouette_cosine": 0.1783,
+    "davies_bouldin": 2.408
+  },
+  "RMD (TMI'23)": {
+    "silhouette_cosine": 0.1682,
+    "davies_bouldin": 2.588
+  },
+  "CLCS (TMI'25)": {
+    "silhouette_cosine": 0.2147,
+    "davies_bouldin": 2.2302
+  },
+  "DeSeG (Ours)": {
+    "silhouette_cosine": 0.5285,
+    "davies_bouldin": 1.1849
+  }
+}

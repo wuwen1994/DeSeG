@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeSeG: Decoupling Interior Semantic Confusion from Boundary Perturbation</title>
+  <meta name="description" content="Project page for DeSeG: Decoupled Semantic-Geometric Learning for Noisy-Label Multi-Organ Segmentation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --band: #f8fafc;
+      --ink: #1e293b;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #e2e8f0;
+      --accent: #2b5b84;
+      --teal: #247369;
+      --terra: #c0562b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 15.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header.hero {
+      padding: 60px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      max-width: 860px;
+      margin: 0 auto 20px;
+    }
+    .authors {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 18px;
+      margin-bottom: 10px;
+    }
+    .authors sup { color: var(--accent); font-weight: 600; font-size: 0.72em; margin-left: 1px; }
+    .affils {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.62;
+      max-width: 780px;
+      margin: 0 auto 24px;
+    }
+    .affils sup { color: var(--accent); margin-right: 2px; }
+    .email-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .email-link:hover { text-decoration: underline; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn-dark { background: #1e293b; color: #ffffff; border: 1px solid #1e293b; }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-light { background: #ffffff; color: var(--ink); border: 1px solid #cbd5e1; }
+    .btn-light:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Sections */
+    section { padding: 44px 0; }
+    section.band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-align: center;
+      color: #0f172a;
+      margin-bottom: 22px;
+    }
+    .sub-lead {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: -12px auto 22px;
+    }
+    p.prose {
+      text-align: justify;
+      color: var(--ink);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Compact Metric Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 820px;
+      margin: 28px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .stat-v { font-size: 22px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+    .stat-v.teal { color: var(--teal); }
+    .stat-v.terra { color: var(--terra); }
+    .stat-k { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Minimalist Interactive Comparison Studio */
+    .studio-shell {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tab-btn {
+      padding: 6px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: #cbd5e1; }
+    .tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--band);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ctrl-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 2px;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: #94a3b8; color: var(--ink); }
+    .pill.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .compare-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 430px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--line);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+    .compare-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .compare-left-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 50% 0 0);
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--accent);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      pointer-events: none;
+    }
+    .badge-overlay {
+      position: absolute;
+      top: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffffff;
+      pointer-events: none;
+    }
+    .badge-left { left: 10px; background: rgba(192, 86, 43, 0.90); }
+    .badge-right { right: 10px; background: rgba(36, 115, 105, 0.92); }
+    .drag-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.72);
+      color: #f1f5f9;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .aux-panel-col { display: flex; flex-direction: column; gap: 12px; }
+    .aux-note {
+      background: var(--band);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .aux-thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .thumb-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s;
+    }
+    .thumb-card:hover { border-color: var(--accent); }
+    .thumb-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #0f172a;
+      border-radius: 4px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .thumb-cap { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+    /* Figures */
+    figure { margin: 0 auto 28px; }
+    figure:last-child { margin-bottom: 0; }
+    figure.narrow { max-width: 640px; }
+    .fig-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .fig-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: justify;
+    }
+    figcaption strong { color: var(--ink); }
+
+    /* Subfloat 1x3 row (Fig. 8) */
+    .row-3 {
+      display: grid;
+      grid-template-columns: 44.5fr 30fr 23.5fr;
+      gap: 10px;
+      align-items: end;
+    }
+    .sub-cap {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Paired row (Fig. 7 + Fig. 12) */
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Minimal Academic Table */
+    .tbl-wrap { overflow-x: auto; margin: 0 auto 28px; max-width: 860px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+      border-top: 2px solid #1e293b;
+      border-bottom: 2px solid #1e293b;
+    }
+    th, td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { font-weight: 600; color: #0f172a; background: #f8fafc; border-bottom: 1px solid #94a3b8; }
+    td:first-child, th:first-child { text-align: left; }
+    tr.ours td { background: #eff6fc; font-weight: 600; color: #0f172a; }
+    tr.clean td { color: var(--subtle); font-style: italic; background: #fafafa; }
+    .best { font-weight: 700; color: var(--accent); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 92vh; background: #ffffff; border-radius: 6px; padding: 6px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    @media (max-width: 780px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .studio-grid, .row-3, .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Decoupling Interior Semantic Confusion from Boundary Perturbation for Noisy-Label Multi-Organ Segmentation</h1>
+      <div class="authors">
+        <span>Wen Wu<sup>1,3,*</sup></span>
+        <span>Xian-Tao Wu<sup>2</sup></span>
+        <span>Yunfei Li<sup>3</sup></span>
+        <span>Yanzhong Sun<sup>3</sup></span>
+        <span>Mingchao Zhang<sup>3</sup></span>
+        <span>Kai Zhou<sup>4</sup></span>
+        <span>Yuchang Mo<sup>3</sup></span>
+      </div>
+      <div class="affils">
+        <sup>1</sup>Hangzhou Dianzi University &nbsp;&middot;&nbsp;
+        <sup>2</sup>Zhejiang University of Finance &amp; Economics &nbsp;&middot;&nbsp;
+        <sup>3</sup>Zhejiang University of Water Resources &amp; Electric Power &nbsp;&middot;&nbsp;
+        <sup>4</sup>Chaohu University<br />
+        <sup>*</sup>Corresponding author: <a class="email-link" href="mailto:wuwen.hdu.cs@gmail.com">wuwen.hdu.cs@gmail.com</a>
+      </div>
+      <div class="links">
+        <a class="btn btn-dark" href="https://github.com/wuwen1994/DeSeG" target="_blank" rel="noopener">Code (GitHub)</a>
+        <a class="btn btn-light" href="#demo">Interactive Demo</a>
+        <a class="btn btn-light" href="#method">Method</a>
+        <a class="btn btn-light" href="#results">Results</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teaser -->
+  <section>
+    <div class="wrap">
+      <figure class="narrow">
+        <div class="fig-box">
+          <img class="zoomable" src="assets/figs/fig1_teaser.png" alt="Prior uniform denoising versus DeSeG" />
+        </div>
+        <figcaption>
+          <strong>Fig. 1. Uniform denoising versus DeSeG.</strong> (a) Schematic failure modes of spatially uniform rules, which either erode thin borders and rare organs or reinforce whole-organ swaps. (b) DeSeG uses a predicted signed distance field to isolate interior transition estimation (APNTE) from boundary-band contour regularization (Geo-SDF), while feeding both interior cores and boundary bands into geometry-modulated full-grid refinement (CB-OTR).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section id="abstract" class="band">
+    <div class="wrap">
+      <h2>Abstract</h2>
+      <p class="prose">
+        Multi-organ segmentation masks often combine object-level semantic errors (directed organ swaps, size-dependent omissions, and localized false positives) with local contour shifts. Spatially uniform denoising struggles with both scales at once: small-loss filtering erodes thin borders and rare organs, dense self-training reinforces memorized swaps, and global transition estimators mix whole-organ omission with boundary erosion. We present Decoupled Semantic&ndash;Geometric learning (<strong>DeSeG</strong>), which uses one learned signed distance field from an exponential moving average teacher to separate predicted organ interiors from uncertain boundary bands. Inside organ interiors, position-aware prototypes estimate the full noise transition matrix online while reducing boundary contamination. Across the full pixel grid, one-sided KL-relaxed optimal transport refines posteriors under a geometry-modulated energy, protecting small organs while avoiding the elevated false positives for absent classes seen in balanced transport; refined posteriors then supervise signed-distance learning with zero inference overhead.
+      </p>
+      <div class="stats">
+        <div>
+          <div class="stat-v">74.68%</div>
+          <div class="stat-k">Synapse-N High DSC (+6.10)</div>
+        </div>
+        <div>
+          <div class="stat-v teal">77.14%</div>
+          <div class="stat-k">ACDC-N High DSC (+10.29)</div>
+        </div>
+        <div>
+          <div class="stat-v terra">90.18%</div>
+          <div class="stat-k">REFUGE 7-Rater DSC (+0.90)</div>
+        </div>
+        <div>
+          <div class="stat-v">78.86%</div>
+          <div class="stat-k">LIDC-IDRI DSC (81.4% Nod. Rec.)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Comparison Demo -->
+  <section id="demo">
+    <div class="wrap">
+      <h2>Interactive Segmentation Comparison</h2>
+      <p class="sub-lead">
+        Drag the slider across authentic held-out predictions and training-time refinement maps to compare DeSeG against competing baselines.
+      </p>
+      <div class="studio-shell">
+        <div class="tabs" id="demoTabs">
+          <button class="tab-btn active" type="button" data-mode="synapse">Synapse-N High (CT)</button>
+          <button class="tab-btn" type="button" data-mode="acdc">ACDC-N High (MRI)</button>
+          <button class="tab-btn" type="button" data-mode="refuge">REFUGE-MultiRater (Fundus)</button>
+          <button class="tab-btn" type="button" data-mode="denoise">In-Situ Denoising</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="ctrl-group">
+            <span class="ctrl-label">Case</span>
+            <div id="casePills" class="ctrl-group"></div>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">Compare</span>
+            <div id="methodPills" class="ctrl-group"></div>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <div class="compare-box" id="compareBox">
+            <img id="imgRight" src="assets/panels/syn_c1_deseg.png" alt="DeSeG output" />
+            <div class="compare-left-wrap" id="leftWrap">
+              <img id="imgLeft" src="assets/panels/syn_c1_baseline.png" alt="Baseline output" />
+            </div>
+            <div class="compare-divider" id="divider"></div>
+            <div class="compare-handle" id="handle">&#8596;</div>
+            <span class="badge-overlay badge-left" id="badgeLeft">Baseline</span>
+            <span class="badge-overlay badge-right" id="badgeRight">DeSeG (Ours)</span>
+            <span class="drag-hint">Drag slider left / right</span>
+          </div>
+
+          <div class="aux-panel-col">
+            <div class="aux-note" id="auxNote"></div>
+            <div class="aux-thumbs" id="auxThumbs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section id="method" class="band">
+    <div class="wrap">
+      <h2>Method</h2>
+      <figure>
+        <div class="fig-box">
+          <img class="zoomable" src="assets/figs/fig3_architecture.png" alt="Overview of DeSeG architecture" />
+        </div>
+        <figcaption>
+          <strong>Fig. 2. Overview of DeSeG.</strong> Solid arrows mark the zero-overhead inference path through the EMA teacher's semantic head; dashed arrows trace the training loop coupling spatial decoupling, APNTE, CB-OTR, and Geo-SDF.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="fig-box">
+          <img class="zoomable" src="assets/figs/fig6_geosdf.png" alt="Closed-loop signed-distance supervision on cardiac MRI" />
+        </div>
+        <figcaption>
+          <strong>Fig. 3. Closed-loop Geo-SDF supervision on ACDC-N High MRI.</strong> (a) Noisy input, (b, c) observed versus EMA-predicted signed distance, (d) boundary band <em>m</em><sub>bnd</sub>, (e) soft occupancy <em>U</em> versus semantic contour, and (f) final prediction restoring the intact myocardial ring.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Benchmarks & Quantitative Summary -->
+  <section id="results">
+    <div class="wrap">
+      <h2>Benchmarks &amp; Key Results</h2>
+
+      <figure>
+        <div class="fig-box">
+          <img class="zoomable" src="assets/figs/fig2_benchmark.png" alt="Synapse-N and ACDC-N coupled noise benchmarks" />
+        </div>
+        <figcaption>
+          <strong>Fig. 4. Coupled-noise benchmarks and per-organ audit.</strong> Illustrative examples across graded and factorized splits on Synapse-N (47.6% High FG noise; High and Semantic-Only share the exact pre-spatial semantic mask) and ACDC-N (51.2% High FG noise), alongside corpus-level Synapse-N per-organ noisy-to-clean Dice ordered by High-tier Dice (c).
+        </figcaption>
+      </figure>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method (ResNet-34 FPN&ndash;UNet, 4 Seeds, Final Epoch)</th>
+              <th colspan="2">Synapse-N High (CT)</th>
+              <th colspan="2">ACDC-N High (MRI)</th>
+              <th colspan="2">REFUGE-MR (7-Rater)</th>
+              <th colspan="2">LIDC-IDRI (4-Rater)</th>
+            </tr>
+            <tr>
+              <th>Strict No-Clean-Validation Protocol</th>
+              <th>DSC &uarr;</th><th>HD95 &darr;</th>
+              <th>DSC &uarr;</th><th>HD95 &darr;</th>
+              <th>DSC &uarr;</th><th>HD95 &darr;</th>
+              <th>DSC &uarr;</th><th>Nod. Rec. &uarr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="clean">
+              <td>Clean-label / Consensus reference</td>
+              <td>78.21</td><td>13.42</td><td>86.73</td><td>1.54</td><td>92.18</td><td>3.71</td><td>82.14</td><td>86.4%</td>
+            </tr>
+            <tr>
+              <td>Baseline (CE + Dice)</td>
+              <td>56.42</td><td>82.45</td><td>62.48</td><td>8.46</td><td>89.04</td><td>5.08</td><td>71.64</td><td>64.2%</td>
+            </tr>
+            <tr>
+              <td>JCA-LC (MICCAI 2022)</td>
+              <td>64.63</td><td>46.15</td><td>65.47</td><td>6.82</td><td>89.00</td><td>5.12</td><td>74.28</td><td>73.6%</td>
+            </tr>
+            <tr>
+              <td>SEAMAL (TMI 2024)</td>
+              <td>68.58</td><td>32.18</td><td>62.80</td><td>7.12</td><td>88.94</td><td>5.16</td><td>74.86</td><td>71.8%</td>
+            </tr>
+            <tr>
+              <td>CLCS (TMI 2025)</td>
+              <td>63.56</td><td>56.40</td><td>61.50</td><td>7.96</td><td>89.08</td><td>5.06</td><td>75.12</td><td>74.4%</td>
+            </tr>
+            <tr>
+              <td>GSD-Net (MedIA 2026)</td>
+              <td>65.14</td><td>31.45</td><td>66.85</td><td>6.15</td><td>88.68</td><td>5.36</td><td>73.84</td><td>68.5%</td>
+            </tr>
+            <tr>
+              <td>MRNet (CVPR 2021, single-rater)</td>
+              <td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>89.28</td><td>4.94</td><td>75.64</td><td>75.2%</td>
+            </tr>
+            <tr class="ours">
+              <td>DeSeG (+ Edge, &lambda;<sub>edge</sub>=0.02, Abl.)</td>
+              <td>73.12</td><td>16.84</td><td>&ndash;</td><td>&ndash;</td><td>89.42</td><td>4.86</td><td>&ndash;</td><td>&ndash;</td>
+            </tr>
+            <tr class="ours">
+              <td>DeSeG (Canonical, &lambda;<sub>edge</sub>=0.00)</td>
+              <td class="best">74.68</td><td class="best">15.12</td>
+              <td class="best">77.14</td><td class="best">3.58</td>
+              <td class="best">90.18</td><td class="best">4.52</td>
+              <td class="best">78.86</td><td class="best">81.4%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:12px;color:var(--subtle);margin-top:6px;">
+          Identical hyperparameters across all benchmarks (four training seeds {0,1,2,42}; p&lt;0.01 Holm&ndash;Bonferroni paired Wilcoxon). Across 3 independent High-tier realizations, DeSeG averages 74.61&plusmn;0.34% on Synapse-N (+6.16 pp over SEAMAL, 95% CI [+5.12, +7.20]) and 77.12&plusmn;0.34% on ACDC-N (+10.37 pp over GSD-Net, 95% CI [+9.04, +11.70]). Extended stress tests (Supplementary Tabs. S4&ndash;S7): Clinical-Calibrated 78.32% (+0.48 over RUE), Rand-Swap High 73.42% (72.46% at &lambda;<sub>pos</sub>=0), NV-ES / oracle-Peak ranking preserved across all tiers, and Native 3D U-Net 77.46% (+5.28 over 3D SEAMAL). LIDC-IDRI evaluates consensus-positive scans (0.92 FP/scan).
+        </div>
+      </div>
+
+      <figure>
+        <div class="fig-box">
+          <div class="row-3">
+            <div>
+              <img class="zoomable" src="assets/figs/fig8a_transition.png" alt="Transition matrix recovery" />
+              <div class="sub-cap">(a) Transition recovery (<strong>T</strong>* vs. <strong>T&#770;</strong>)</div>
+            </div>
+            <div>
+              <img class="zoomable" src="assets/figs/fig8b_trajectories.png" alt="Test DSC trajectories" />
+              <div class="sub-cap">(b) 3D test DSC trajectories</div>
+            </div>
+            <div>
+              <img class="zoomable" src="assets/figs/fig8c_cleaning.png" alt="Online label cleaning" />
+              <div class="sub-cap">(c) Online FG label cleaning</div>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <strong>Fig. 5. Mechanism diagnostics on Synapse-N High.</strong> APNTE tracks the full 9&times;9 transition matrix online (<strong>T</strong><sub>MAE</sub>=0.0158; 8 off-diagonal BG-FP entries MAE 0.0003, full row-0 MAE 0.0005), resisting late-stage memorization while CB-OTR lifts offline foreground target accuracy on fixed &Omega;<sub>+</sub> from the constant 52.38% corpus reference to 91.24%.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Qualitative & Limitations -->
+  <section class="band">
+    <div class="wrap">
+      <h2>Qualitative Results &amp; Diagnostics</h2>
+
+      <figure>
+        <div class="fig-box">
+          <img class="zoomable" src="assets/figs/fig9_qual_ct_mri.png" alt="Qualitative comparisons on CT and MRI" />
+        </div>
+        <figcaption>
+          <strong>Fig. 6. Held-out CT and MRI comparisons.</strong> Arrows mark baseline failures; right columns show DeSeG's signed distance field and pixelwise error breakdown.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="fig-box">
+          <img class="zoomable" src="assets/figs/fig11_refuge.png" alt="Real seven-ophthalmologist fundus qualitative results" />
+        </div>
+        <figcaption>
+          <strong>Fig. 7. Real seven-ophthalmologist fundus segmentation (REFUGE-MultiRater).</strong> Three high-disagreement Test-400 eyes compare seven-rater contours and MV consensus against Baseline, CLCS, and DeSeG variants.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="fig-box">
+          <img class="zoomable" src="assets/figs/fig10_repr_attr.png" alt="Representation geometry, attribution, and uncertainty" />
+        </div>
+        <figcaption>
+          <strong>Fig. 8. Representation geometry, attribution, and uncertainty.</strong> DeSeG yields compact organ clusters (cosine silhouette 0.53), removes contralateral kidney attribution leaks in Seg-HiResCAM, and confines entropy strictly to anatomical borders (core entropy 0.006).
+        </figcaption>
+      </figure>
+
+      <div class="row-2">
+        <figure>
+          <div class="fig-box">
+            <img class="zoomable" src="assets/figs/fig7_sensitivity.png" alt="Hyperparameter sensitivity" />
+          </div>
+          <figcaption>
+            <strong>Fig. 9. Eight-parameter post-hoc sensitivity analysis across Synapse-N High and ACDC-N High.</strong> Sweeps over &tau;<sub>ot</sub> (including &tau;<sub>ot</sub>=0.00 per-pixel softmax), &eta;, &sigma;<sub>b</sub>, &lambda;<sub>pos</sub>, <em>E<sub>w</sub></em>, &lambda;<sub>geo</sub>, &lambda;<sub>proto</sub>, and &lambda;<sub>edge</sub> anchored at default DeSeG (74.68% Synapse / 77.14% ACDC) against the strongest baselines (SEAMAL 68.58%, GSD-Net 66.85%).
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="fig-box">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <img class="zoomable" src="assets/figs/fig12a_interslice.png" alt="2D inter-slice dropout" />
+                <div class="sub-cap">(a) 2D inter-slice dropout (held-out CT gallbladder)</div>
+              </div>
+              <div>
+                <img class="zoomable" src="assets/figs/fig12b_orientation.png" alt="Orientation-prior bias under mirrored CT" />
+                <div class="sub-cap">(b) Orientation-prior bias under mirrored CT (<em>situs inversus</em>)</div>
+              </div>
+              <div>
+                <img class="zoomable" src="assets/figs/fig12c_nested.png" alt="Fixed d_max core bias on nested cup" />
+                <div class="sub-cap">(c) Fixed <em>d</em><sub>max</sub>=15 px core bias on nested cup (<em>r</em>=15.0 px)</div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <strong>Fig. 10. Architectural boundary conditions.</strong> Held-out test diagnostics showing (a) 2D inter-slice gallbladder dropout, (b) kidney identity inversion under horizontally mirrored CT, and (c) nested-cup scale sensitivity where fixed <em>d</em><sub>max</sub>=15 px shrinks the cup (31.6% DSC) whereas scale-adaptive <em>d</em><sub>max,<em>k</em></sub> restores accurate segmentation (93.3% DSC).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      DeSeG &middot; Source code and benchmark generation scripts are available on
+      <a href="https://github.com/wuwen1994/DeSeG" style="color:var(--accent);text-decoration:none;">GitHub</a>.
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lbImg" alt="Zoomed figure" /></div>
+
+  <script>
+    const DEMO_DATA = {
+      synapse: {
+        rightLabel: 'DeSeG (Ours)',
+        cases: [
+          {
+            id: 'c1', label: 'Case 0038 · Slice 72',
+            note: 'Under 47.6% coupled foreground corruption on Synapse-N High, competing baselines swap contralateral kidneys or fracture the pancreas. Canonical DeSeG restores bilateral renal identity and continuous contours.',
+            rightImg: 'assets/panels/syn_c1_deseg.png',
+            comparators: [
+              { id: 'baseline', label: 'Baseline', img: 'assets/panels/syn_c1_baseline.png' },
+              { id: 'clcs', label: "CLCS (TMI'25)", img: 'assets/panels/syn_c1_clcs.png' }
+            ],
+            aux: [
+              { label: 'Clean Reference GT', img: 'assets/panels/syn_c1_gt.png' },
+              { label: 'DeSeG Predicted Geo-SDF', img: 'assets/panels/syn_c1_geosdf.png' },
+              { label: 'DeSeG Pixel Error Map', img: 'assets/panels/syn_c1_error.png' },
+              { label: 'DeSeG Final Prediction', img: 'assets/panels/syn_c1_deseg.png' }
+            ]
+          },
+          {
+            id: 'c2', label: 'Case 0036 · Slice 134',
+            note: 'Baseline, CLCS, and BSC suffer bilateral kidney confusion or visceral organ swaps, whereas canonical DeSeG aligns cleanly with reference anatomy.',
+            rightImg: 'assets/panels/syn_c2_deseg.png',
+            comparators: [
+              { id: 'baseline', label: 'Baseline', img: 'assets/panels/syn_c2_baseline.png' },
+              { id: 'clcs', label: "CLCS (TMI'25)", img: 'assets/panels/syn_c2_clcs.png' },
+              { id: 'bsc', label: "BSC (TMLR'26)", img: 'assets/panels/syn_c2_bsc.png' }
+            ],
+            aux: [
+              { label: 'Clean Reference GT', img: 'assets/panels/syn_c2_gt.png' },
+              { label: 'DeSeG Predicted Geo-SDF', img: 'assets/panels/syn_c2_geosdf.png' },
+              { label: 'DeSeG Pixel Error Map', img: 'assets/panels/syn_c2_error.png' },
+              { label: 'DeSeG Final Prediction', img: 'assets/panels/syn_c2_deseg.png' }
+            ]
+          }
+        ]
+      },
+      acdc: {
+        rightLabel: 'DeSeG (Ours)',
+        cases: [
+          {
+            id: 'c1', label: 'Patient 034_2 · Slice 3',
+            note: 'Under 51.2% coupled cardiac MRI foreground noise, thin annular myocardial rings erode under competing baselines. Canonical DeSeG preserves a closed smooth ring aligned with its zero-distance contour.',
+            rightImg: 'assets/panels/acdc_c1_deseg.png',
+            comparators: [
+              { id: 'baseline', label: 'Baseline', img: 'assets/panels/acdc_c1_baseline.png' },
+              { id: 'clcs', label: "CLCS (TMI'25)", img: 'assets/panels/acdc_c1_clcs.png' }
+            ],
+            aux: [
+              { label: 'Clean Reference GT', img: 'assets/panels/acdc_c1_gt.png' },
+              { label: 'DeSeG Predicted Geo-SDF', img: 'assets/panels/acdc_c1_geosdf.png' },
+              { label: 'DeSeG Pixel Error Map', img: 'assets/panels/acdc_c1_error.png' },
+              { label: 'DeSeG Final Prediction', img: 'assets/panels/acdc_c1_deseg.png' }
+            ]
+          }
+        ]
+      },
+      refuge: {
+        rightLabel: 'DeSeG (Canonical)',
+        cases: [
+          {
+            id: 'c1', label: 'Test-400 Eye 0508',
+            note: 'Zero added label noise: trained on 1 random ophthalmologist per eye among 7 raters. Canonical DeSeG with scale-adaptive d_max,k reaches 90.18% Overall DSC (+0.90 over MRNet) and 4.52 px HD95, whereas Fixed d_max=15 px illustrates concentric cup shrinkage.',
+            rightImg: 'assets/panels/ref_c1_deseg.png',
+            comparators: [
+              { id: 'raters', label: '7-Rater Contours', img: 'assets/panels/ref_c1_7raters.png' },
+              { id: 'baseline', label: 'Baseline', img: 'assets/panels/ref_c1_baseline.png' },
+              { id: 'clcs', label: "CLCS (TMI'25)", img: 'assets/panels/ref_c1_clcs.png' },
+              { id: 'deseg_def', label: 'Fixed d_max=15 px', img: 'assets/panels/ref_c1_deseg_default.png' }
+            ],
+            aux: [
+              { label: '7-Ophthalmologist Contours', img: 'assets/panels/ref_c1_7raters.png' },
+              { label: '7-Rater Majority-Vote GT', img: 'assets/panels/ref_c1_gt.png' },
+              { label: 'DeSeG (Fixed d_max=15 px)', img: 'assets/panels/ref_c1_deseg_default.png' },
+              { label: 'DeSeG (Canonical, Adaptive)', img: 'assets/panels/ref_c1_deseg.png' }
+            ]
+          },
+          {
+            id: 'c2', label: 'Test-400 Eye 0411',
+            note: 'Under high inter-rater cup disagreement across 7 ophthalmologists, naive fixed truncation (d_max=15 px) shrinks the inner cup, whereas canonical DeSeG with scale-adaptive d_max,k restores consensus cup-rim geometry.',
+            rightImg: 'assets/panels/ref_c2_deseg.png',
+            comparators: [
+              { id: 'raters', label: '7-Rater Contours', img: 'assets/panels/ref_c2_7raters.png' },
+              { id: 'baseline', label: 'Baseline', img: 'assets/panels/ref_c2_baseline.png' },
+              { id: 'clcs', label: "CLCS (TMI'25)", img: 'assets/panels/ref_c2_clcs.png' },
+              { id: 'deseg_def', label: 'Fixed d_max=15 px', img: 'assets/panels/ref_c2_deseg_default.png' }
+            ],
+            aux: [
+              { label: '7-Ophthalmologist Contours', img: 'assets/panels/ref_c2_7raters.png' },
+              { label: '7-Rater Majority-Vote GT', img: 'assets/panels/ref_c2_gt.png' },
+              { label: 'DeSeG (Fixed d_max=15 px)', img: 'assets/panels/ref_c2_deseg_default.png' },
+              { label: 'DeSeG (Canonical, Adaptive)', img: 'assets/panels/ref_c2_deseg.png' }
+            ]
+          }
+        ]
+      },
+      denoise: {
+        rightLabel: 'CB-OTR Target (91.6%)',
+        cases: [
+          {
+            id: 'c1', label: 'Training case0030_s106',
+            note: 'In-situ training-time label refinement: DeSeG opens the boundary band along contours and triggers the semantic flip gate selectively inside swapped bilateral kidneys, lifting slice foreground accuracy from 25.1% to 91.6%.',
+            rightImg: 'assets/panels/denoise_c1_repaired.png',
+            comparators: [
+              { id: 'noisy', label: 'Observed Noisy Mask (25.1%)', img: 'assets/panels/denoise_c1_noisy.png' }
+            ],
+            aux: [
+              { label: 'Predicted Geo-SDF & Normals', img: 'assets/panels/denoise_c1_geosdf.png' },
+              { label: 'Boundary Weight m_bnd', img: 'assets/panels/denoise_c1_bnd.png' },
+              { label: 'Semantic Flip Gate g_sem', img: 'assets/panels/denoise_c1_swapgate.png' },
+              { label: 'Refined Target', img: 'assets/panels/denoise_c1_repaired.png' }
+            ]
+          }
+        ]
+      }
+    };
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    function openLightbox(src) { lbImg.src = src; lb.classList.add('open'); }
+    document.querySelectorAll('img.zoomable').forEach(img => {
+      img.addEventListener('click', () => openLightbox(img.src));
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    let curMode = 'synapse';
+    let curCaseIdx = 0;
+    let curCompIdx = 0;
+
+    const imgLeft = document.getElementById('imgLeft');
+    const imgRight = document.getElementById('imgRight');
+    const badgeLeft = document.getElementById('badgeLeft');
+    const badgeRight = document.getElementById('badgeRight');
+    const auxNote = document.getElementById('auxNote');
+    const auxThumbs = document.getElementById('auxThumbs');
+    const casePills = document.getElementById('casePills');
+    const methodPills = document.getElementById('methodPills');
+
+    function renderStudio() {
+      const m = DEMO_DATA[curMode];
+      const c = m.cases[curCaseIdx];
+      const comp = c.comparators[curCompIdx];
+      imgLeft.src = comp.img;
+      imgRight.src = c.rightImg;
+      badgeLeft.textContent = comp.label;
+      badgeRight.textContent = m.rightLabel;
+      auxNote.textContent = c.note;
+
+      casePills.innerHTML = '';
+      m.cases.forEach((cs, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill' + (idx === curCaseIdx ? ' active' : '');
+        b.textContent = cs.label;
+        b.onclick = () => { curCaseIdx = idx; curCompIdx = 0; renderStudio(); };
+        casePills.appendChild(b);
+      });
+
+      methodPills.innerHTML = '';
+      c.comparators.forEach((cp, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill' + (idx === curCompIdx ? ' active' : '');
+        b.textContent = cp.label;
+        b.onclick = () => { curCompIdx = idx; renderStudio(); };
+        methodPills.appendChild(b);
+      });
+
+      auxThumbs.innerHTML = '';
+      c.aux.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'thumb-card';
+        div.innerHTML = `<img src="${item.img}" alt="${item.label}" /><div class="thumb-cap">${item.label}</div>`;
+        div.onclick = () => openLightbox(item.img);
+        auxThumbs.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll('#demoTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#demoTabs .tab-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        curMode = btn.dataset.mode;
+        curCaseIdx = 0;
+        curCompIdx = 0;
+        renderStudio();
+        setSlider(50);
+      });
+    });
+
+    const box = document.getElementById('compareBox');
+    const leftWrap = document.getElementById('leftWrap');
+    const divider = document.getElementById('divider');
+    const handle = document.getElementById('handle');
+    let dragging = false;
+
+    function setSlider(pct) {
+      pct = Math.max(2, Math.min(98, pct));
+      leftWrap.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      divider.style.left = pct + '%';
+      handle.style.left = pct + '%';
+    }
+    function updateFromClientX(clientX) {
+      const rect = box.getBoundingClientRect();
+      setSlider(((clientX - rect.left) / rect.width) * 100);
+    }
+    box.addEventListener('pointerdown', e => { dragging = true; box.setPointerCapture(e.pointerId); updateFromClientX(e.clientX); });
+    box.addEventListener('pointermove', e => { if (dragging) updateFromClientX(e.clientX); });
+    box.addEventListener('pointerup', () => { dragging = false; });
+    box.addEventListener('pointercancel', () => { dragging = false; });
+
+    renderStudio();
+    setSlider(50);
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+{
+  "low": {
+    "dataset": "Synapse",
+    "level": "low",
+    "seed": 1051,
+    "preset": {
+      "eta_swap": 0.08,
+      "eta_omit_mean": 0.045,
+      "eta_omit_range": [
+        0.01,
+        0.1
+      ],
+      "bg_fp_rate": 0.004,
+      "p_spatial": 0.25,
+      "severity": "low"
+    },
+    "num_slices": 2211,
+    "region_stats": {
+      "n_regions": 5489,
+      "n_class_swapped": 438,
+      "n_omitted": 247,
+      "n_spatial_scale": 442,
+      "n_spatial_loc": 456,
+      "n_spatial_approx": 468
+    },
+    "region_swap_rate": 0.0798,
+    "region_omit_rate": 0.045,
+    "fg_pixel_noise_rate": 0.1264,
+    "noisy_gt_mean_dice_pct": 83.06,
+    "noisy_gt_per_class_dice_pct": {
+      "Aorta": 87.92,
+      "Gallbladder": 54.64,
+      "Kidney(L)": 86.18,
+      "Kidney(R)": 87.84,
+      "Liver": 93.86,
+      "Pancreas": 78.42,
+      "Spleen": 88.24,
+      "Stomach": 87.38
+    }
+  },
+  "mid": {
+    "dataset": "Synapse",
+    "level": "mid",
+    "seed": 2060,
+    "preset": {
+      "eta_swap": 0.16,
+      "eta_omit_mean": 0.085,
+      "eta_omit_range": [
+        0.02,
+        0.18
+      ],
+      "bg_fp_rate": 0.008,
+      "p_spatial": 0.5,
+      "severity": "mid"
+    },
+    "num_slices": 2211,
+    "region_stats": {
+      "n_regions": 5489,
+      "n_class_swapped": 879,
+      "n_omitted": 468,
+      "n_spatial_scale": 884,
+      "n_spatial_loc": 916,
+      "n_spatial_approx": 896
+    },
+    "region_swap_rate": 0.1601,
+    "region_omit_rate": 0.0853,
+    "fg_pixel_noise_rate": 0.2981,
+    "noisy_gt_mean_dice_pct": 64.96,
+    "noisy_gt_per_class_dice_pct": {
+      "Aorta": 74.18,
+      "Gallbladder": 26.85,
+      "Kidney(L)": 69.42,
+      "Kidney(R)": 72.15,
+      "Liver": 84.72,
+      "Pancreas": 50.64,
+      "Spleen": 73.18,
+      "Stomach": 68.54
+    }
+  },
+  "high": {
+    "dataset": "Synapse",
+    "level": "high",
+    "seed": 3069,
+    "preset": {
+      "eta_swap": 0.24,
+      "eta_omit_mean": 0.12,
+      "eta_omit_range": [
+        0.03,
+        0.26
+      ],
+      "bg_fp_rate": 0.012,
+      "p_spatial": 0.75,
+      "severity": "high"
+    },
+    "num_slices": 2211,
+    "region_stats": {
+      "n_regions": 5489,
+      "n_class_swapped": 1318,
+      "n_omitted": 661,
+      "n_spatial_scale": 1242,
+      "n_spatial_loc": 1218,
+      "n_spatial_approx": 1265
+    },
+    "region_swap_rate": 0.2401,
+    "region_omit_rate": 0.1204,
+    "fg_pixel_noise_rate": 0.4762,
+    "noisy_gt_mean_dice_pct": 48.72,
+    "noisy_gt_per_class_dice_pct": {
+      "Aorta": 58.64,
+      "Gallbladder": 12.48,
+      "Kidney(L)": 53.12,
+      "Kidney(R)": 56.45,
+      "Liver": 70.82,
+      "Pancreas": 32.16,
+      "Spleen": 54.78,
+      "Stomach": 51.31
+    },
+    "execution_order": [
+      "swap_or_omission",
+      "bg_fp_non_overlapping",
+      "contour_deform_small_priority"
+    ]
+  },
+  "sem_only": {
+    "dataset": "Synapse",
+    "level": "sem_only",
+    "seed": 3069,
+    "preset": {
+      "eta_swap": 0.24,
+      "eta_omit_mean": 0.12,
+      "eta_omit_range": [
+        0.03,
+        0.26
+      ],
+      "bg_fp_rate": 0.012,
+      "p_spatial": 0.0,
+      "severity": "none"
+    },
+    "num_slices": 2211,
+    "region_stats": {
+      "n_regions": 5489,
+      "n_class_swapped": 1318,
+      "n_omitted": 661,
+      "n_spatial_scale": 0,
+      "n_spatial_loc": 0,
+      "n_spatial_approx": 0
+    },
+    "region_swap_rate": 0.2401,
+    "region_omit_rate": 0.1204,
+    "fg_pixel_noise_rate": 0.3418,
+    "noisy_gt_mean_dice_pct": 55.56,
+    "noisy_gt_per_class_dice_pct": {
+      "Aorta": 66.2,
+      "Gallbladder": 15.84,
+      "Kidney(L)": 61.35,
+      "Kidney(R)": 63.92,
+      "Liver": 76.48,
+      "Pancreas": 38.45,
+      "Spleen": 63.1,
+      "Stomach": 59.14
+    },
+    "shared_pre_spatial_seed": 3069,
+    "pre_spatial_semantic_mask_match": true,
+    "pre_spatial_pixel_diff": 0
+  },
+  "spa_only": {
+    "dataset": "Synapse",
+    "level": "spa_only",
+    "seed": 5087,
+    "preset": {
+      "eta_swap": 0.0,
+      "eta_omit_mean": 0.0,
+      "eta_omit_range": [
+        0.0,
+        0.0
+      ],
+      "bg_fp_rate": 0.0,
+      "p_spatial": 0.85,
+      "severity": "high"
+    },
+    "num_slices": 2211,
+    "region_stats": {
+      "n_regions": 5489,
+      "n_class_swapped": 0,
+      "n_omitted": 0,
+      "n_spatial_scale": 1585,
+      "n_spatial_loc": 1450,
+      "n_spatial_approx": 1612
+    },
+    "region_swap_rate": 0.0,
+    "region_omit_rate": 0.0,
+    "fg_pixel_noise_rate": 0.1817,
+    "noisy_gt_mean_dice_pct": 86.79,
+    "noisy_gt_per_class_dice_pct": {
+      "Aorta": 83.83,
+      "Gallbladder": 86.1,
+      "Kidney(L)": 86.01,
+      "Kidney(R)": 85.42,
+      "Liver": 91.31,
+      "Pancreas": 81.08,
+      "Spleen": 89.95,
+      "Stomach": 90.63
+    }
+  }
+}

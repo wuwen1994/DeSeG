@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+
+# Datasets, checkpoints and experiment outputs
+data/
+experiments/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.npz
+_sdt_cache/
+_gsd_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
