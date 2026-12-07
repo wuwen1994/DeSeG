@@ -1,4 +1,4 @@
-# DeSeG: Decoupled Semantic–Geometric Learning for Noisy-Label Multi-Organ Segmentation
+# DeSeG: Decoupling Interior Semantic Confusion from Boundary Perturbation for Noisy-Label Multi-Organ Segmentation
 
 <p align="center">
   <a href="https://wuwen1994.github.io/DeSeG/"><img src="https://img.shields.io/badge/Project%20Page-Live%20Demo-1d4ed8?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project Page"></a>

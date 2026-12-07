@@ -1,5 +1,5 @@
 """
-DeSeG: Decoupled Semantic-Geometric Learning for Noisy-Label Multi-Organ Segmentation.
+DeSeG: Decoupling Interior Semantic Confusion from Boundary Perturbation for Noisy-Label Multi-Organ Segmentation.
 
 Strictly aligned with the paper (Secs. 4, 5.1--5.9, Alg. 1) & Supplementary Sections S1--S3:
   1. Scale-Adaptive SDF Spatial Decoupling:
