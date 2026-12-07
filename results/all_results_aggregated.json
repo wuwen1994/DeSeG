@@ -1,7 +1,7 @@
 {
   "schema_version": "deseg_paper_aligned_v3",
   "manuscript": "Decoupling Interior Semantic Confusion from Boundary Perturbation for Noisy-Label Multi-Organ Segmentation",
-  "venue": "Pattern Recognition",
+  "venue": "Medical Image Analysis",
   "authors": [
     "Wen Wu",
     "Xian-Tao Wu",
